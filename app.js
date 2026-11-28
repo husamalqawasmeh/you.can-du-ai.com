@@ -1,5 +1,5 @@
-import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=366';
-import { ADMIN_HASH } from './admin-hash.js?v=366';
+import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=367';
+import { ADMIN_HASH } from './admin-hash.js?v=367';
 
 const ADMIN_EMAIL = 'admin@can-du-ai.com';
 const PUBLIC_TABS = new Set(['home', 'interview', 'improve', 'settings']); // open without signing in
@@ -141,11 +141,9 @@ function drawTest() {
   alignChecks();
   updateMatchCount();
   // history (keep these boxes open across re-renders)
-  const tsOpen = $('#topic-success details')?.open, sbOpen = $('#study-box details')?.open ?? false;
+  const tsOpen = $('#topic-success details')?.open;
   $('#topic-success').innerHTML = topicSuccessHtml();
   if (tsOpen) $('#topic-success details').open = true;
-  $('#study-box').innerHTML = studyBoxHtml();
-  $('#study-box details').open = sbOpen;
   $('#history-list').innerHTML = db.results.slice().reverse().map(r => `<li><div><strong>${r.pct}%</strong> (${r.correct}/${r.total}) <span class="tag">${new Date(r.date).toLocaleString()} · ${esc(r.topics.join(', ') || 'All topics')}</span></div></li>`).join('') || '<li class="muted">No tests taken yet.</li>';
 }
 
@@ -378,6 +376,9 @@ function renderPlan() {
   if (!db) return;
   db.plan ??= [];
   document.querySelectorAll('.plan-panel').forEach(p => { p.innerHTML = planHtml(p.querySelector('.plan-fold')?.open); }); // keep a box open while editing
+  const sbOpen = $('#study-box details')?.open ?? false; // study list sits under the plan on the certifications page
+  $('#study-box').innerHTML = studyBoxHtml();
+  $('#study-box details').open = sbOpen;
   planHomeSum();
 }
 function planHomeSum() { // home card text; also run at start, before the seed loads, so no placeholder flashes
@@ -1484,7 +1485,7 @@ fillAccount();
 db = load();
 planHomeSum();
 let seed = {};
-try { seed = await (await fetch('seed.json?v=366')).json(); } catch { /* offline: run with what's saved */ }
+try { seed = await (await fetch('seed.json?v=367')).json(); } catch { /* offline: run with what's saved */ }
 // renamed topics: move saved items, courses and test history to the new name
 const TOPIC_RENAMED = { 'AI Infra./GPUs': 'AI Infrastructure/GPUs', 'AI Hardware': 'AI Infrastructure/GPUs', 'AI Hardware/GPUs': 'AI Infrastructure/GPUs', OpenClaw: 'OpenClaw/BOTs', Harnesses: 'Harness Engineering', 'AI Incidents': 'Global AI Incidents', 'Transformers / Attention': 'Transformers', 'Transformers/Attention': 'Transformers', 'Agents & MCP': 'Agents', 'AI Solutions Architecture': 'AI Sol. Architecture' };
 const rn = t => TOPIC_RENAMED[t] ?? t;
