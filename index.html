@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>You Can Du AI</title>
 <meta name="description" content="Build a knowledge base on AI hardware, sizing, generative AI, LLMs and AI engineering, then test yourself.">
-<link rel="stylesheet" href="style.css?v=364">
+<link rel="stylesheet" href="style.css?v=365">
 </head>
 <body>
 <header>
@@ -114,8 +114,8 @@
 
   <!-- TEST -->
   <section id="test" class="tab" hidden>
-    <form id="test-config" class="card">
-      <h2>Set up your test</h2>
+    <details class="card fold" id="test-fold"><summary><h2>Set up your test</h2></summary>
+    <form id="test-config">
       <fieldset><legend>Questions</legend><div class="cfg-opts">
         <label><input type="number" name="count" min="1" value="10" required aria-label="How many questions" title="How many questions"></label>
         <span id="match-count" class="muted"></span>
@@ -139,6 +139,7 @@
       <div class="start-cell"><button type="submit" class="primary">Start test</button></div>
       </div>
     </form>
+    </details>
     <form id="test-run" hidden></form>
     <div id="test-result" hidden></div>
     <div id="study-box"></div>
@@ -424,6 +425,6 @@
     </div>
   </section>
 </main>
-<script type="module" src="app.js?v=364"></script>
+<script type="module" src="app.js?v=365"></script>
 </body>
 </html>

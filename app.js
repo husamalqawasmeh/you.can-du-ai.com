@@ -1,5 +1,5 @@
-import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=364';
-import { ADMIN_HASH } from './admin-hash.js?v=364';
+import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=365';
+import { ADMIN_HASH } from './admin-hash.js?v=365';
 
 const ADMIN_EMAIL = 'admin@can-du-ai.com';
 const PUBLIC_TABS = new Set(['home', 'interview', 'improve', 'settings']); // open without signing in
@@ -47,6 +47,7 @@ function alignChecks() {
   const room = boxes[0].clientWidth - 12 - 4 * 6;
   $('#test-config').style.setProperty('--check-cols', w.reduce((s, x) => s + x, 0) > room ? 'repeat(5, minmax(0, 1fr))' : w.map(x => x + 'px').join(' '));
 }
+$('#test-fold').ontoggle = alignChecks; // columns can only be measured once the box is open
 document.querySelectorAll('nav button[data-tab]').forEach(b => {
   b.onclick = () => { showTab(b.dataset.tab); if (b.dataset.navPlan !== undefined && user) { openPlan(); document.querySelectorAll('nav button').forEach(x => x.classList.toggle('active', x === b)); } };
   // on the home page, hovering (or tabbing to) a menu button highlights its matching card below
@@ -710,7 +711,7 @@ function startTest(qs, cfg) {
     return `<div class="question"><p>${num} ${prompt}</p><div class="tag">${esc(q.topic)} · ${esc(q.difficulty)} ${studyBtn(q.topic)}</div>${input}</div>`;
   }).join('') + `<div class="run-actions"><button type="button" id="cancel-test">Cancel</button><button class="primary">Submit answers</button></div></div>`;
   run.querySelectorAll('.match').forEach(el => { const i = +el.dataset.q; setupMatch(el, qs[i].pairs, links => { run.elements['a' + i].value = JSON.stringify(qs[i].pairs.map((p, k) => links.get(k) ?? '')); }); });
-  cfgForm.hidden = true; $('#test-result').hidden = true; run.hidden = false; $('#test').classList.add('running');
+  $('#test-fold').hidden = true; $('#test-result').hidden = true; run.hidden = false; $('#test').classList.add('running');
   $('#cancel-test').onclick = resetTest;
   run.scrollIntoView();
 }
@@ -733,7 +734,7 @@ $('#test-run').addEventListener('click', e => { const b = e.target.closest('[dat
 function resetTest() {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   current = null;
-  $('#test-run').hidden = true; $('#test-result').hidden = true; cfgForm.hidden = false; $('#test').classList.remove('running');
+  $('#test-run').hidden = true; $('#test-result').hidden = true; $('#test-fold').hidden = false; $('#test').classList.remove('running');
 }
 
 // Study list: topics the student marked from test questions, studied from the knowledge notes.
@@ -1483,7 +1484,7 @@ fillAccount();
 db = load();
 planHomeSum();
 let seed = {};
-try { seed = await (await fetch('seed.json?v=364')).json(); } catch { /* offline: run with what's saved */ }
+try { seed = await (await fetch('seed.json?v=365')).json(); } catch { /* offline: run with what's saved */ }
 // renamed topics: move saved items, courses and test history to the new name
 const TOPIC_RENAMED = { 'AI Infra./GPUs': 'AI Infrastructure/GPUs', 'AI Hardware': 'AI Infrastructure/GPUs', 'AI Hardware/GPUs': 'AI Infrastructure/GPUs', OpenClaw: 'OpenClaw/BOTs', Harnesses: 'Harness Engineering', 'AI Incidents': 'Global AI Incidents', 'Transformers / Attention': 'Transformers', 'Transformers/Attention': 'Transformers', 'Agents & MCP': 'Agents', 'AI Solutions Architecture': 'AI Sol. Architecture' };
 const rn = t => TOPIC_RENAMED[t] ?? t;
