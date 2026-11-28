@@ -457,4 +457,4 @@ details.card.fold[open] { padding-bottom: 10px; }
 .ans-pairs > .ans-r.bad { border-color: var(--bad); border-style: dashed; }
 .ans-arrow { color: var(--accent); font-weight: 700; }
 @media (max-width: 560px) { .ans-pairs { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); } }
-.home-card[data-goto="test"] strong { color: var(--special); } /* "Take a test" title in dark red */
+.home-card[data-goto="test"] strong { color: var(--accent); } /* "Take a test" title in blue */
