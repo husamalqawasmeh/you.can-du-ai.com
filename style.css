@@ -434,7 +434,9 @@ details.card.fold[open] { padding-bottom: 10px; }
 #certs .cert-group:not([open]) .cert-vendor .tag { display: inline-block; width: 5.5em; margin: 0; }
 .cert-group:not([open]) .cert-levels span { display: inline-block; width: 12em; margin: 0; }
 .cert-levels .lv { font-style: normal; } /* "Level: n", colon right after the word */
-#certs .plan-panel { margin-bottom: 14px; } /* gap between the plan box and the vendor list */
+#certs:not([hidden]) { display: flex; flex-direction: column; gap: 10px; } /* top-level bars evenly spaced */
+#certs > *, #certs > * > .card, #certs > .grid > .card { margin: 0; }
+#certs > .grid { gap: 10px; }
 /* vendor bars: the open/close arrow sits inside the bar */
 .cert-group > summary { position: relative; }
 .cert-group > summary::before { position: absolute; left: 10px; top: 50%; margin-top: -.5em; z-index: 1; }
