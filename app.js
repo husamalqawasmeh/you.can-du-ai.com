@@ -1,5 +1,5 @@
-import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=368';
-import { ADMIN_HASH } from './admin-hash.js?v=368';
+import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=370';
+import { ADMIN_HASH } from './admin-hash.js?v=370';
 
 const ADMIN_EMAIL = 'admin@can-du-ai.com';
 const PUBLIC_TABS = new Set(['home', 'interview', 'improve', 'settings']); // open without signing in
@@ -749,7 +749,7 @@ function studyBoxHtml() {
   const list = db.study ?? [];
   const notes = showStudy ? db.notes.filter(n => list.includes(n.topic)) : [];
   return `<details class="card fold"><summary><h2>My study list (${list.length} topic${list.length === 1 ? '' : 's'})</h2></summary>` +
-    (list.length ? `<div class="study-chips">${list.map(t => `<span class="study-chip">${esc(t)} <button type="button" data-unstudy="${esc(t)}" title="Remove ${esc(t)}" aria-label="Remove ${esc(t)} from study list">×</button></span>`).join('')}</div>
+    (list.length ? `<div class="study-chips">${list.map(t => `<span class="study-chip" title="${esc(t)}"><span class="chip-t">${esc(t)}</span><button type="button" data-unstudy="${esc(t)}" title="Remove ${esc(t)}" aria-label="Remove ${esc(t)} from study list">×</button></span>`).join('')}</div>
       <button type="button" class="primary" id="study-go">${showStudy ? 'Hide study material' : 'Study marked material'}</button>` +
       (showStudy ? `<ul class="list">${notes.map(n => `<li dir="auto"><div><strong>${esc(n.title)}</strong> <span class="tag">${esc(n.topic)}</span><div>${esc(n.body)}</div></div></li>`).join('') || '<li class="muted">No knowledge notes for these topics yet.</li>'}</ul>` : '')
     : '<p class="muted">During or after a test, press 📌 Study later next to a question to add its topic here.</p>') + '</details>';
@@ -1486,7 +1486,7 @@ fillAccount();
 db = load();
 planHomeSum();
 let seed = {};
-try { seed = await (await fetch('seed.json?v=368')).json(); } catch { /* offline: run with what's saved */ }
+try { seed = await (await fetch('seed.json?v=370')).json(); } catch { /* offline: run with what's saved */ }
 // renamed topics: move saved items, courses and test history to the new name
 const TOPIC_RENAMED = { 'AI Infra./GPUs': 'AI Infrastructure/GPUs', 'AI Hardware': 'AI Infrastructure/GPUs', 'AI Hardware/GPUs': 'AI Infrastructure/GPUs', OpenClaw: 'OpenClaw/BOTs', Harnesses: 'Harness Engineering', 'AI Incidents': 'Global AI Incidents', 'Transformers / Attention': 'Transformers', 'Transformers/Attention': 'Transformers', 'Agents & MCP': 'Agents', 'AI Solutions Architecture': 'AI Sol. Architecture' };
 const rn = t => TOPIC_RENAMED[t] ?? t;
@@ -1503,6 +1503,7 @@ for (const r of db.results ?? []) {
   if (r.byTopic) r.byTopic = Object.fromEntries(Object.entries(r.byTopic).map(([t, v]) => [rn(t), v]));
   for (const it of r.items ?? []) if (it.topic) it.topic = rn(it.topic);
 }
+if (db.study) db.study = [...new Set(db.study.map(rn))];
 // one-time: MCP questions moved from Agents to the new MCPs topic (later admin edits are kept)
 db.migrations ??= [];
 if (!db.migrations.includes('mcps')) {
