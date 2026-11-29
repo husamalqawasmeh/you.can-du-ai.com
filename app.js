@@ -1,5 +1,5 @@
-import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=398';
-import { ADMIN_HASH } from './admin-hash.js?v=398';
+import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=399';
+import { ADMIN_HASH } from './admin-hash.js?v=399';
 
 const ADMIN_EMAIL = 'admin@can-du-ai.com';
 const PUBLIC_TABS = new Set(['home', 'interview', 'improve', 'settings']); // open without signing in
@@ -133,13 +133,12 @@ function render() {
   drawTab(document.querySelector('.tab:not([hidden])')?.id);
 }
 // shortcut: these topics are placed by name at the owner's request, so renaming one needs this list updated too
-// AI Infrastructure/GPUs starts the bottom row (left column); the other two end the right column. The grid fills row by row, 5 columns.
+// These three end the right column, top to bottom: AI Sol. Architecture, Global AI Incidents, AI Infrastructure/GPUs. The grid fills row by row, 5 columns.
 function topicGridOrder(topics, cols = 5) {
   const rest = topics.slice(), pull = t => { const i = rest.indexOf(t); return i < 0 ? null : rest.splice(i, 1)[0]; };
-  const n = topics.length, slots = {}, left = pull('AI Infrastructure/GPUs');
-  if (left) slots[Math.floor((n - 1) / cols) * cols] = left;
+  const n = topics.length, slots = {};
   let k = n - 1;
-  for (const t of ['Global AI Incidents', 'AI Sol. Architecture'].map(pull).filter(Boolean)) { while (k >= 0 && (k % cols !== cols - 1 || slots[k])) k--; if (k >= 0) slots[k--] = t; else rest.push(t); }
+  for (const t of ['AI Infrastructure/GPUs', 'Global AI Incidents', 'AI Sol. Architecture'].map(pull).filter(Boolean)) { /* bottom first */ while (k >= 0 && (k % cols !== cols - 1 || slots[k])) k--; if (k >= 0) slots[k--] = t; else rest.push(t); }
   return Array.from({ length: n }, (_, i) => slots[i] ?? rest.shift());
 }
 function drawTest() {
@@ -1503,7 +1502,7 @@ fillAccount();
 db = load();
 planHomeSum();
 let seed = {};
-try { seed = await (await fetch('seed.json?v=398')).json(); } catch { /* offline: run with what's saved */ }
+try { seed = await (await fetch('seed.json?v=399')).json(); } catch { /* offline: run with what's saved */ }
 // renamed topics: move saved items, courses and test history to the new name
 const TOPIC_RENAMED = { 'AI Infra./GPUs': 'AI Infrastructure/GPUs', 'AI Hardware': 'AI Infrastructure/GPUs', 'AI Hardware/GPUs': 'AI Infrastructure/GPUs', OpenClaw: 'OpenClaw/BOTs', Harnesses: 'Harness Engineering', 'AI Incidents': 'Global AI Incidents', 'Transformers / Attention': 'Transformers', 'Transformers/Attention': 'Transformers', 'Agents & MCP': 'Agents', 'AI Solutions Architecture': 'AI Sol. Architecture' };
 const rn = t => TOPIC_RENAMED[t] ?? t;
