@@ -1,5 +1,5 @@
-import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=421';
-import { ADMIN_HASH } from './admin-hash.js?v=421';
+import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=422';
+import { ADMIN_HASH } from './admin-hash.js?v=422';
 
 const ADMIN_EMAIL = 'admin@can-du-ai.com';
 const PUBLIC_TABS = new Set(['home', 'interview', 'improve', 'settings']); // open without signing in
@@ -1161,9 +1161,9 @@ async function loadInterview() {
 const IV_TOPIC_ALIAS = { Transformers: 'Transformers / GANs / VAEs', 'AI Hardware': 'AI Infrastructure/GPUs', 'AI H/W & Semiconductors': 'AI Infrastructure/GPUs', 'Agents & MCP': 'Agents', 'Agents/MCP/Tool-use': 'Agents', 'Tool Use': 'Agents', LLMs: 'LLM / VLM / SLM / ALM', Harnesses: 'Harness Engineering', 'Harnesses Engineering': 'Harness Engineering' };
 const IV_TOPIC_COLS = [
   ['AI Engineering', 'AI Infrastructure/GPUs', 'Physical AI', 'Transformers / GANs / VAEs', 'AI Sizing', 'System/Product design', 'Automation / AI tools', 'CLI', 'Game Engines'],
-  ['Frontier Labs', 'ML & DL', 'AI Development', 'Prompt Engineering', 'Context Engineering', 'Loop Engineering', 'Harness Engineering', 'RAG and retrieval', 'Behavioral and experience'],
-  ['Generative AI', 'LLM / VLM / SLM / ALM', 'Decision Models', 'Evals', 'Model Fine-tuning', 'Benchmarking', 'OpenClaw', 'OpenClaw/Loop Eng.', 'MCPs', 'OpenClaw/BOTs', 'Agents'],
-  ['AI Strategy', 'AI Governance', 'AI Risk Management', 'AI Security', 'AI Incidents', 'AI Product management', 'AI Project management', 'AI Sol. Architecture', 'Global AI Incidents', 'AI industry and news'],
+  ['Frontier Labs', 'ML & DL', 'AI Development', 'Prompt Engineering', 'Context Engineering', 'Loop Engineering', 'Harness Engineering', 'RAG and retrieval', 'OpenClaw/BOTs', 'Agents'],
+  ['Generative AI', 'LLM / VLM / SLM / ALM', 'Decision Models', 'Evals', 'Model Fine-tuning', 'Benchmarking', 'OpenClaw', 'OpenClaw/Loop Eng.', 'MCPs'],
+  ['AI Strategy', 'AI Governance', 'AI Risk Management', 'AI Security', 'AI Incidents', 'AI Product management', 'AI Project management', 'AI Sol. Architecture', 'Global AI Incidents', 'AI industry and news', 'Behavioral and experience'],
 ];
 // topic tick boxes: the "Take a test" topics plus the interview themes, in the four columns above
 function renderIvTopics() {
@@ -1503,7 +1503,7 @@ fillAccount();
 db = load();
 planHomeSum();
 let seed = {};
-try { seed = await (await fetch('seed.json?v=421')).json(); } catch { /* offline: run with what's saved */ }
+try { seed = await (await fetch('seed.json?v=422')).json(); } catch { /* offline: run with what's saved */ }
 // renamed topics: move saved items, courses and test history to the new name
 const TOPIC_RENAMED = { 'AI Infra./GPUs': 'AI Infrastructure/GPUs', 'AI Hardware': 'AI Infrastructure/GPUs', 'AI Hardware/GPUs': 'AI Infrastructure/GPUs', OpenClaw: 'OpenClaw/BOTs', Harnesses: 'Harness Engineering', 'AI Incidents': 'Global AI Incidents', 'Transformers / Attention': 'Transformers', 'Transformers/Attention': 'Transformers', 'Agents & MCP': 'Agents', 'AI Solutions Architecture': 'AI Sol. Architecture' };
 const rn = t => TOPIC_RENAMED[t] ?? t;
