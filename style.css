@@ -460,3 +460,5 @@ details.card.fold[open] { padding-bottom: 10px; }
 .home-card[data-goto="test"] strong { color: var(--accent); } /* "Take a test" title in blue */
 .page-title { margin: 0 0 10px; font-size: 1.3rem; }
 html { scrollbar-gutter: stable; } /* keep room for the scrollbar so opening a long box does not shift the page sideways */
+.practice-diff { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
+.practice-diff select { width: auto; margin: 0; }

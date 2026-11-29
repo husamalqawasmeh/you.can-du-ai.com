@@ -1,5 +1,5 @@
-import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=382';
-import { ADMIN_HASH } from './admin-hash.js?v=382';
+import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=383';
+import { ADMIN_HASH } from './admin-hash.js?v=383';
 
 const ADMIN_EMAIL = 'admin@can-du-ai.com';
 const PUBLIC_TABS = new Set(['home', 'interview', 'improve', 'settings']); // open without signing in
@@ -272,8 +272,12 @@ function objectivesHtml(open = false) {
     <fieldset><legend>My own objectives</legend><div class="obj-grid">${db.objectives.custom.map(o => box(o, true)).join('') || '<span class="muted">None yet.</span>'}</div>
       <div class="row obj-add"><input class="obj-new" maxlength="120" placeholder="Add your own objective, e.g. Build a chatbot for my team" aria-label="New objective"><button type="button" class="primary" data-obj-add>Add</button></div></fieldset></details>`;
 }
+let practiceDiff = ''; // kept here because the objectives box is redrawn on every tick
+const practiceDiffHtml = () => `<label class="practice-diff">Practice difficulty (default setting for the next two items of 'Focus Topics' and 'Doing well — level up') <select id="practice-diff">${[['', 'Mixed'], ['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']].map(([v, t]) => `<option value="${v}"${v === practiceDiff ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`;
+document.addEventListener('change', e => { if (e.target.id === 'practice-diff') practiceDiff = e.target.value; });
 function renderObjectives() {
   document.querySelectorAll('.objectives-panel').forEach(p => { p.innerHTML = objectivesHtml(p.querySelector('.obj-fold')?.open); }); // keep a box open while ticking
+  $('#suggestions .obj-fold > summary')?.insertAdjacentHTML('afterend', practiceDiffHtml()); // only on Learning Suggestions
   const n = db.objectives.selected.length;
   $('#gen-objectives').textContent = n ? `Your ${n} learning objective${n === 1 ? '' : 's'} will guide this course (change them below).` : 'Tip: choose learning objectives below and your courses will be shaped around them.';
 }
@@ -1487,7 +1491,7 @@ fillAccount();
 db = load();
 planHomeSum();
 let seed = {};
-try { seed = await (await fetch('seed.json?v=382')).json(); } catch { /* offline: run with what's saved */ }
+try { seed = await (await fetch('seed.json?v=383')).json(); } catch { /* offline: run with what's saved */ }
 // renamed topics: move saved items, courses and test history to the new name
 const TOPIC_RENAMED = { 'AI Infra./GPUs': 'AI Infrastructure/GPUs', 'AI Hardware': 'AI Infrastructure/GPUs', 'AI Hardware/GPUs': 'AI Infrastructure/GPUs', OpenClaw: 'OpenClaw/BOTs', Harnesses: 'Harness Engineering', 'AI Incidents': 'Global AI Incidents', 'Transformers / Attention': 'Transformers', 'Transformers/Attention': 'Transformers', 'Agents & MCP': 'Agents', 'AI Solutions Architecture': 'AI Sol. Architecture' };
 const rn = t => TOPIC_RENAMED[t] ?? t;
