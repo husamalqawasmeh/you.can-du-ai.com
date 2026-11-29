@@ -287,7 +287,8 @@ header .topbar { order: 2; flex-shrink: 0; }
 #tools-list.cols > details { margin: 0; }
 @media (max-width: 700px) { #tools-list.cols { display: block; } #tools-list.cols > details { margin-bottom: 4px; } }
 /* tools filters: 6 equal boxes in a 3 x 2 grid */
-#tools .card > .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; align-items: end; }
+#tools .card > .row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, .8fr) minmax(0, .8fr); gap: 8px 10px; align-items: end; } /* all six filters on one row */
+@media (max-width: 1000px) { #tools .card > .row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 #tools .card > .row > label, #tools .card > .row > label.sort-main { margin: 0; min-width: 0; }
 #tools .card > .row input, #tools .card > .row select { width: 100%; box-sizing: border-box; height: 36px; }
 @media (max-width: 640px) { #tools .card > .row { grid-template-columns: 1fr; } }
