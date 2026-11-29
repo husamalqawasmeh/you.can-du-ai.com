@@ -473,3 +473,4 @@ html { scrollbar-gutter: stable; } /* keep room for the scrollbar so opening a l
 .iv-filter { gap: 2px 12px; margin: 6px 0 8px; } .iv-filter fieldset { padding-top: 4px; padding-bottom: 3px; } /* tighter sections on Interview prep */
 .iv-avail input[name="count"] { border: 2px solid var(--accent); } /* blue like the test page count box */
 .iv-count-label { font-weight: 700; color: var(--accent); white-space: nowrap; } #iv-filter .iv-count-row { padding-block: 5px; } /* label, box and count on one line */
+.iv-filter fieldset:has(#iv-topics) { margin-top: 6px; } /* a little room above Topics */
