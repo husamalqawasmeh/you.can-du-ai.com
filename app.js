@@ -1,5 +1,5 @@
-import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=381';
-import { ADMIN_HASH } from './admin-hash.js?v=381';
+import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=382';
+import { ADMIN_HASH } from './admin-hash.js?v=382';
 
 const ADMIN_EMAIL = 'admin@can-du-ai.com';
 const PUBLIC_TABS = new Set(['home', 'interview', 'improve', 'settings']); // open without signing in
@@ -225,7 +225,7 @@ function renderSuggestions() {
     <table class="prof"><thead><tr><th>Topic</th><th>Level</th><th>Weighted score</th><th>Answered</th></tr></thead><tbody>${topicProficiency(items).map(t =>
       `<tr><td>${esc(t.topic)}</td><td><span class="lvl lvl-${t.level.toLowerCase()}">${t.level}</span></td><td>${t.pct}%</td><td>${t.answered}</td></tr>`).join('')}</tbody></table></details>`;
   if (!stats.length) html += `<div class="card"><h2>Start here</h2><p>Take a test and your personal study plan will appear here, based on your results.</p><button type="button" class="primary" data-goto="test">Take a test</button></div>`;
-  if (weak.length) html += `<details class="card fold" data-fold="weak"${was('weak')}><summary><h2>Focus on these topics</h2></summary>` + weak.map(s =>
+  if (weak.length) html += `<details class="card fold" data-fold="weak"${was('weak')}><summary><h2>Focus Topics</h2></summary>` + weak.map(s =>
     `<div class="sugg"><h3>${esc(s.topic)} <span class="bad">${s.pct}%</span> <span class="tag">${s.correct}/${s.total} correct so far</span></h3>${topicAdvice(s.topic)}${practice(s.topic)}</div>`).join('') + '</details>';
   if (strong.length) html += `<details class="card fold" data-fold="strong"${was('strong')}><summary><h2>Doing well — level up</h2></summary>` + strong.map(s =>
     `<div class="sugg"><h3>${esc(s.topic)} <span class="good">${s.pct}%</span> <span class="tag">${s.correct}/${s.total}</span></h3>${practice(s.topic, 'Try hard questions', 'hard')}</div>`).join('') + '</details>';
@@ -1487,7 +1487,7 @@ fillAccount();
 db = load();
 planHomeSum();
 let seed = {};
-try { seed = await (await fetch('seed.json?v=381')).json(); } catch { /* offline: run with what's saved */ }
+try { seed = await (await fetch('seed.json?v=382')).json(); } catch { /* offline: run with what's saved */ }
 // renamed topics: move saved items, courses and test history to the new name
 const TOPIC_RENAMED = { 'AI Infra./GPUs': 'AI Infrastructure/GPUs', 'AI Hardware': 'AI Infrastructure/GPUs', 'AI Hardware/GPUs': 'AI Infrastructure/GPUs', OpenClaw: 'OpenClaw/BOTs', Harnesses: 'Harness Engineering', 'AI Incidents': 'Global AI Incidents', 'Transformers / Attention': 'Transformers', 'Transformers/Attention': 'Transformers', 'Agents & MCP': 'Agents', 'AI Solutions Architecture': 'AI Sol. Architecture' };
 const rn = t => TOPIC_RENAMED[t] ?? t;
