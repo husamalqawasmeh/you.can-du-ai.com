@@ -1,5 +1,5 @@
-import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=383';
-import { ADMIN_HASH } from './admin-hash.js?v=383';
+import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=387';
+import { ADMIN_HASH } from './admin-hash.js?v=387';
 
 const ADMIN_EMAIL = 'admin@can-du-ai.com';
 const PUBLIC_TABS = new Set(['home', 'interview', 'improve', 'settings']); // open without signing in
@@ -119,7 +119,7 @@ $('#q-stats').addEventListener('change', e => {
 });
 
 // Only the open tab is redrawn; the other tabs are marked stale and drawn when opened (keeps typing and saving fast).
-const DRAW = { test: drawTest, data: drawData, library: drawLibrary, courses: drawCourses, suggestions: drawSuggestions, interview: () => renderIvTopics() };
+const DRAW = { test: drawTest, data: drawData, library: drawLibrary, courses: drawCourses, certs: drawSuggestions, interview: () => renderIvTopics() };
 let stale = new Set();
 function drawTab(name) { if (stale.delete(name)) DRAW[name](); }
 function render() {
@@ -229,7 +229,7 @@ function renderSuggestions() {
     `<div class="sugg"><h3>${esc(s.topic)} <span class="bad">${s.pct}%</span> <span class="tag">${s.correct}/${s.total} correct so far</span></h3>${topicAdvice(s.topic)}${practice(s.topic)}</div>`).join('') + '</details>';
   if (strong.length) html += `<details class="card fold" data-fold="strong"${was('strong')}><summary><h2>Doing well — level up</h2></summary>` + strong.map(s =>
     `<div class="sugg"><h3>${esc(s.topic)} <span class="good">${s.pct}%</span> <span class="tag">${s.correct}/${s.total}</span></h3>${practice(s.topic, 'Try hard questions', 'hard')}</div>`).join('') + '</details>';
-  if (untested.length) html += `<div class="card"><h2>Not tried yet</h2><div class="row">` + untested.map(t => practice(t, `Try ${t}`)).join('') + '</div></div>';
+  if (untested.length) html += `<details class="card fold" data-fold="untried"${was('untried')}><summary><h2>Not tried yet</h2></summary><div class="row">` + untested.map(t => practice(t, `Try ${t}`)).join('') + '</div></details>';
   $('#suggest-body').innerHTML = html;
 }
 $('#suggest-body').onclick = e => {
@@ -244,7 +244,7 @@ $('#suggest-body').onclick = e => {
   startTest(qs, { topics: [t] });
 };
 
-// ---------- learning objectives (saved per student ID; shown in Learning Suggestions and Courses) ----------
+// ---------- learning objectives (saved per student ID; shown on the Learn & Certify Plan page and Courses) ----------
 const OBJ_RENAMED = {
   'Tell ML, deep learning and generative AI apart': 'Tell ML, deep learning and GenAI apart',
   'Learn the math behind AI (algebra, probability)': 'Learn the math behind AI (algebra, stats)',
@@ -277,7 +277,7 @@ const practiceDiffHtml = () => `<label class="practice-diff">Practice difficulty
 document.addEventListener('change', e => { if (e.target.id === 'practice-diff') practiceDiff = e.target.value; });
 function renderObjectives() {
   document.querySelectorAll('.objectives-panel').forEach(p => { p.innerHTML = objectivesHtml(p.querySelector('.obj-fold')?.open); }); // keep a box open while ticking
-  $('#suggestions .obj-fold > summary')?.insertAdjacentHTML('afterend', practiceDiffHtml()); // only on Learning Suggestions
+  $('#certs .obj-fold > summary')?.insertAdjacentHTML('afterend', practiceDiffHtml()); // only on the Learn & Certify Plan page
   const n = db.objectives.selected.length;
   $('#gen-objectives').textContent = n ? `Your ${n} learning objective${n === 1 ? '' : 's'} will guide this course (change them below).` : 'Tip: choose learning objectives below and your courses will be shaped around them.';
 }
@@ -800,7 +800,7 @@ $('#test-run').onsubmit = e => {
   const out = $('#test-result');
   out.innerHTML = `<div class="card"><h2>Your result</h2><div class="res-top"><div><p class="score">${g.pct}%</p><p class="res-line">${g.correct} of ${g.total} correct.</p></div><div class="res-side">
     <p class="res-line">Estimated proficiency on this test: <span class="lvl lvl-${pTest.level.toLowerCase()}">${pTest.level}</span> <span class="tag">${pTest.pct}% weighted by difficulty</span></p>
-    <p class="res-line">Overall, from all your tests: <span class="lvl lvl-${pAll.level.toLowerCase()}">${pAll.level}</span> <span class="tag">${pAll.answered} questions answered · confidence ${pAll.confidence} · details in Learning Suggestions</span></p></div></div>` +
+    <p class="res-line">Overall, from all your tests: <span class="lvl lvl-${pAll.level.toLowerCase()}">${pAll.level}</span> <span class="tag">${pAll.answered} questions answered · confidence ${pAll.confidence} · details in Learn &amp; Certify Plan</span></p></div></div>` +
     qs.map((q, i) => {
       const ok = isCorrect(q, answers[i]);
       const shown = q.type === 'match' ? matchAnswerHtml(q, answers[i]) : esc(answers[i]);
@@ -1491,7 +1491,7 @@ fillAccount();
 db = load();
 planHomeSum();
 let seed = {};
-try { seed = await (await fetch('seed.json?v=383')).json(); } catch { /* offline: run with what's saved */ }
+try { seed = await (await fetch('seed.json?v=387')).json(); } catch { /* offline: run with what's saved */ }
 // renamed topics: move saved items, courses and test history to the new name
 const TOPIC_RENAMED = { 'AI Infra./GPUs': 'AI Infrastructure/GPUs', 'AI Hardware': 'AI Infrastructure/GPUs', 'AI Hardware/GPUs': 'AI Infrastructure/GPUs', OpenClaw: 'OpenClaw/BOTs', Harnesses: 'Harness Engineering', 'AI Incidents': 'Global AI Incidents', 'Transformers / Attention': 'Transformers', 'Transformers/Attention': 'Transformers', 'Agents & MCP': 'Agents', 'AI Solutions Architecture': 'AI Sol. Architecture' };
 const rn = t => TOPIC_RENAMED[t] ?? t;

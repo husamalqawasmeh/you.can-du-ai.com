@@ -462,3 +462,7 @@ details.card.fold[open] { padding-bottom: 10px; }
 html { scrollbar-gutter: stable; } /* keep room for the scrollbar so opening a long box does not shift the page sideways */
 .practice-diff { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
 .practice-diff select { width: auto; margin: 0; }
+#certs #suggest-body:not(:empty) { display: flex; flex-direction: column; gap: 15px; margin-bottom: 5px; } /* suggestion boxes spaced like the other bars */
+#certs #suggest-body > .card { margin: 0; }
+#certs .objectives-panel { padding-block: 3px; margin: 0 0 5px; } /* same 15px rhythm as the other bars */
+#certs .obj-fold > summary h2 { font-size: 1rem; }
