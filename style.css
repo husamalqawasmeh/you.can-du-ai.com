@@ -469,3 +469,4 @@ html { scrollbar-gutter: stable; } /* keep room for the scrollbar so opening a l
 #certs.mode-plan .only-cert, #certs:not(.mode-plan) .only-plan { display: none !important; }
 .home-last { margin-top: 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); } .home-last .home-card { grid-column: -2; } /* Suggestion / Complaint: own row, far right */
 .hero { background: #ccf5d9; border-color: #86efac; color: #14532d; } .hero .brand { color: #1a73e8; } /* very light green welcome box, same in dark mode, with dark text so it stays readable */
+.home-benefits strong { color: var(--good); } /* same green as the subscription row top line */

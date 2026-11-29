@@ -59,7 +59,7 @@
       "answer": "Describe the use case, the model, the knowledge source (RAG over documents), the interface and the guardrails. Explain design choices: RAG to ground answers, a system prompt that limits scope, citations, and refusing when unsure.\n\nFor wrong answers: evals before release, user feedback buttons, logging and tracing, a fallback to a human, and regular prompt or data updates.",
       "topics": [
         "Behavioral and experience",
-        "Tool Use",
+        "Agents",
         "AI Development",
         "Generative AI"
       ]
@@ -148,7 +148,7 @@
       "followup": "When would you skip LangChain and call the model API directly, and why?",
       "answer": "LangChain is an open-source framework with building blocks for LLM apps: model wrappers, prompts, tools, retrievers and many integrations. LangGraph builds stateful agent workflows as graphs with loops, memory, checkpoints and human-in-the-loop. LangSmith traces, evaluates and monitors LLM apps (even ones not built with LangChain).\n\nSkip LangChain for simple apps: a direct API call with the official SDK is easier to read, debug and keep up to date.",
       "topics": [
-        "Tool Use",
+        "Agents",
         "Automation / AI tools",
         "AI Engineering"
       ]
@@ -248,7 +248,7 @@
       "followup": "Why use MCP instead of building a custom integration for every tool, and what security risks does it bring?",
       "answer": "MCP is an open standard (from Anthropic) for connecting AI apps to tools and data. The host is the AI app; it runs one client per server connection; servers expose tools (actions), resources (data) and prompts (templates).\n\nBenefit: build an integration once and use it in any MCP-compatible app instead of custom code for each. Risks: prompt injection through tool results, over-broad permissions, untrusted servers and data leaks, so use least privilege, trusted servers, user approval for actions and logging.",
       "topics": [
-        "Tool Use"
+        "Agents"
       ]
     },
     {
@@ -256,7 +256,7 @@
       "followup": "Why and when would you choose a simple fixed workflow over a fully autonomous agent?",
       "answer": "An agent is an LLM that decides its own next steps and tool calls in a loop toward a goal. Patterns: ReAct (think, act, observe), prompt chaining, routing, orchestrator-workers (a lead model splits and delegates), evaluator-optimizer (one critiques, another improves), and multi-agent handoffs.\n\nUse a simple fixed workflow when the steps are known: it is cheaper, faster, more predictable and easier to test. Use an autonomous agent only when the path cannot be known in advance and the value is worth the extra risk.",
       "topics": [
-        "Tool Use",
+        "Agents",
         "Loop Engineering"
       ]
     },
@@ -565,7 +565,7 @@
       "q": "Design an AI agent that books meetings using a calendar API. What can go wrong?",
       "followup": "Why must risky actions require human confirmation?",
       "topics": [
-        "Tool Use"
+        "Agents"
       ]
     },
     {
@@ -573,7 +573,7 @@
       "q": "How do you decide when an agent should stop?",
       "followup": "Why are step limits and budgets needed even with a smart model?",
       "topics": [
-        "Tool Use",
+        "Agents",
         "Loop Engineering"
       ]
     },
@@ -582,7 +582,7 @@
       "q": "When is a simple workflow better than an autonomous agent?",
       "followup": "Why do many production systems start as fixed workflows?",
       "topics": [
-        "Tool Use"
+        "Agents"
       ]
     },
     {
@@ -590,7 +590,7 @@
       "q": "How would you defend an agent against prompt injection from web pages or emails?",
       "followup": "Why is it dangerous to let retrieved content give instructions?",
       "topics": [
-        "Tool Use",
+        "Agents",
         "Prompt Engineering"
       ]
     },
@@ -599,7 +599,7 @@
       "q": "How do you design tool descriptions and schemas so the model calls tools correctly?",
       "followup": "Why are clear tool names and error messages part of prompt design?",
       "topics": [
-        "Tool Use",
+        "Agents",
         "Prompt Engineering"
       ]
     },
@@ -608,7 +608,7 @@
       "q": "How would you debug an agent that loops or repeats the same tool call?",
       "followup": "Why is tracing every step essential for agents?",
       "topics": [
-        "Tool Use",
+        "Agents",
         "Loop Engineering"
       ]
     },
@@ -617,7 +617,7 @@
       "q": "Single agent or multi-agent: how do you choose?",
       "followup": "Why does adding more agents often add cost and failure points?",
       "topics": [
-        "Tool Use"
+        "Agents"
       ]
     },
     {
@@ -625,7 +625,7 @@
       "q": "How do you give an agent memory across sessions?",
       "followup": "Why is deciding what to forget as important as what to remember?",
       "topics": [
-        "Tool Use"
+        "Agents"
       ]
     },
     {
@@ -1009,7 +1009,7 @@
       "answer": "Evaluate the outcome and the path. Outcome: task success measured by checking the final state (tests pass, record updated). Trajectory: right tools, correct arguments, number of steps, loops, recovery from errors. Also cost, latency and safety (forbidden actions, data leaks, prompt injection). Agents are non-deterministic, so run each task several times and report pass rates, including reliability across runs. Build a task suite from real user requests and add every production failure.\n\nFor an LLM judge: give a clear rubric, prefer binary or pairwise verdicts, ask for reasoning before the verdict, one criterion per call, and swap answer order to cancel position bias. Calibrate it on a hand-labelled sample and measure agreement (accuracy, Cohen's kappa) before trusting it, and re-check when the judge model changes. For 80% to 84%: check the sample size and confidence interval, compare paired results case by case, look at what broke as well as what improved, and check cost and latency before shipping.",
       "topics": [
         "Evals",
-        "Tool Use",
+        "Agents",
         "Prompt Engineering",
         "Loop Engineering"
       ]
@@ -1048,7 +1048,7 @@
       "q": "What is the difference between MCP and A2A, and when would you use each?",
       "followup": "How would you secure an agent that uses both?",
       "topics": [
-        "Tool Use",
+        "Agents",
         "AI Engineering",
         "System/Product design"
       ],
@@ -1061,7 +1061,7 @@
       "topics": [
         "AI Security",
         "AI Risk Management",
-        "Tool Use",
+        "Agents",
         "AI Governance"
       ],
       "answer": "I use the OWASP Top 10 for LLM Applications (2025) as a checklist: prompt injection, sensitive information disclosure, supply chain, data and model poisoning, improper output handling, excessive agency, system prompt leakage, vector and embedding weaknesses, misinformation and unbounded consumption. For agents, OWASP's 2025 agentic list adds goal hijacking, tool misuse, privilege abuse, memory poisoning and rogue agents. Mitigations: treat model output as untrusted, least-privilege tools, keep secrets out of prompts, permission-aware retrieval, sandboxed code execution, rate limits and budgets, human approval for risky actions, red-teaming and logging.\n\nThe lethal trifecta is an agent with access to private data, exposure to untrusted content and the ability to communicate externally; together they let injected instructions exfiltrate data. Break it by removing one leg for risky tasks: no external sends, no untrusted input, or no private data in that session, plus allow-listed destinations."
@@ -1083,7 +1083,7 @@
       "followup": "How would you tell that an agent is suffering from context rot?",
       "topics": [
         "Context Engineering",
-        "Tool Use",
+        "Agents",
         "Harness Engineering"
       ],
       "answer": "Context engineering is choosing the smallest set of high-signal tokens the model sees at each step, because quality drops as the context fills. For long-running agents I use compaction (summarise the history near the limit and clear old raw tool results), structured note-taking (the agent writes progress and decisions to a file and reads it back), sub-agents with clean context windows that return short summaries, and just-in-time retrieval (keep file paths or queries and load data only when needed). I also keep the system prompt clear but not brittle, and keep tools few, distinct and token-efficient.\n\nSigns of context rot: the agent forgets earlier instructions or decisions, repeats tool calls, contradicts itself, or quality falls as the session gets longer. I check it by comparing success rates on the same task at different context lengths and by inspecting traces."
@@ -1094,7 +1094,7 @@
       "followup": "Why should benchmark results always name the harness?",
       "topics": [
         "Harness Engineering",
-        "Tool Use",
+        "Agents",
         "AI Engineering"
       ],
       "answer": "A harness is everything around the model that makes it an agent: Agent = Model + Harness. It includes the control loop, the tools (file edits, shell, search), permissions and sandboxing, context management (compaction, memory files such as CLAUDE.md or AGENTS.md), sub-agents, hooks and recovery when steps fail. Claude Code, Codex and Gemini CLI are examples. To improve reliability I would tighten the feedback loop (run tests and linters after every edit), write clear tool descriptions with strict schemas, add project rules in a memory file, cap loops and retries, require approval for risky commands, and add evals built from real failures.\n\nBenchmarks should name the harness because the same model can score very differently with different harnesses; otherwise you credit the model for gains that came from the tooling."
@@ -2575,7 +2575,7 @@
       "answer": "Choose one real skill, for example an agent skill in Claude Code, Codex or OpenClaw (a folder with a SKILL.md file of instructions, plus optional scripts and templates), a custom GPT or Gem, or an MCP server you rely on.\n\nExplain how it works: what triggers it (the agent reads the short description and loads the full instructions only when the task matches), what steps or scripts it runs, which tools and permissions it needs, and what it returns. Then give the result: the task it handled, the time saved or errors avoided, and a limit you hit (wrong trigger, missing context, security). Mention that you read a skill's instructions and code before installing it, because marketplaces have hosted malicious skills.",
       "topics": [
         "Behavioral and experience",
-        "Tool Use",
+        "Agents",
         "Harness Engineering",
         "Automation / AI tools"
       ]
