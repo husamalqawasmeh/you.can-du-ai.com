@@ -1,5 +1,5 @@
-import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=413';
-import { ADMIN_HASH } from './admin-hash.js?v=413';
+import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=414';
+import { ADMIN_HASH } from './admin-hash.js?v=414';
 
 const ADMIN_EMAIL = 'admin@can-du-ai.com';
 const PUBLIC_TABS = new Set(['home', 'interview', 'improve', 'settings']); // open without signing in
@@ -1088,7 +1088,7 @@ const IV_JOBS = {
   'MLOps Engineer': { 'System/Product design': 3, 'Automation / AI tools': 3, 'Evals': 2, 'ML & DL': 2, 'AI H/W & Semiconductors': 1, 'Behavioral and experience': 1, 'AI Risk Management': 1, 'LLM / VLM / SLM / ALM': 1, 'Model Fine-tuning': 1, 'AI Security': 2 },
   'Data Scientist': { 'ML & DL': 3, 'Evals': 3, 'Decision Models': 3, 'Behavioral and experience': 2, 'AI Strategy': 1, 'LLM / VLM / SLM / ALM': 1, 'Model Fine-tuning': 1, 'AI Product management': 1, 'AI Project management': 1, 'Transformers / GANs / VAEs': 1 },
   'Data Engineer': { 'System/Product design': 3, 'Automation / AI tools': 2, 'RAG and retrieval': 3, 'AI Governance': 2, 'Context Engineering': 2, 'ML & DL': 1, 'Evals': 1, 'AI Risk Management': 1, 'Behavioral and experience': 1, 'AI Security': 1 },
-  'AI Solutions Architect': { 'System/Product design': 3, 'RAG and retrieval': 2, 'Agents': 2, 'AI H/W & Semiconductors': 2, 'Automation / AI tools': 2, 'Behavioral and experience': 1, 'Evals': 1, 'AI Strategy': 2, 'AI Governance': 2, 'AI Risk Management': 2, 'LLM / VLM / SLM / ALM': 2, 'AI Product management': 2, 'AI Project management': 2, 'Transformers / GANs / VAEs': 1, 'Prompt Engineering': 1, 'Loop Engineering': 1, 'AI Security': 2 },
+  'Solution Architect': { 'System/Product design': 3, 'RAG and retrieval': 2, 'Agents': 2, 'AI H/W & Semiconductors': 2, 'Automation / AI tools': 2, 'Behavioral and experience': 1, 'Evals': 1, 'AI Strategy': 2, 'AI Governance': 2, 'AI Risk Management': 2, 'LLM / VLM / SLM / ALM': 2, 'AI Product management': 2, 'AI Project management': 2, 'Transformers / GANs / VAEs': 1, 'Prompt Engineering': 1, 'Loop Engineering': 1, 'AI Security': 2 },
   'AI Project Manager': { 'Behavioral and experience': 3, 'System/Product design': 2, 'Automation / AI tools': 1, 'Agents': 1, 'AI industry and news': 1, 'Evals': 2, 'AI Strategy': 2, 'AI Governance': 1, 'AI Risk Management': 2, 'LLM / VLM / SLM / ALM': 1, 'AI Product management': 2, 'AI Project management': 3 },
   'AI Product Manager': { 'Behavioral and experience': 3, 'AI industry and news': 2, 'Agents': 2, 'RAG and retrieval': 1, 'System/Product design': 1, 'Evals': 2, 'AI Strategy': 2, 'AI Governance': 2, 'AI Risk Management': 2, 'LLM / VLM / SLM / ALM': 1, 'AI Product management': 3, 'AI Project management': 2, 'Prompt Engineering': 1, 'AI Security': 1 },
   'Automation/AI Dev.': { 'Automation / AI tools': 3, 'Agents': 2, 'System/Product design': 2, 'Behavioral and experience': 2, 'RAG and retrieval': 1, 'LLM / VLM / SLM / ALM': 1, 'Prompt Engineering': 2, 'Loop Engineering': 2, 'AI Security': 1 },
@@ -1502,7 +1502,7 @@ fillAccount();
 db = load();
 planHomeSum();
 let seed = {};
-try { seed = await (await fetch('seed.json?v=413')).json(); } catch { /* offline: run with what's saved */ }
+try { seed = await (await fetch('seed.json?v=414')).json(); } catch { /* offline: run with what's saved */ }
 // renamed topics: move saved items, courses and test history to the new name
 const TOPIC_RENAMED = { 'AI Infra./GPUs': 'AI Infrastructure/GPUs', 'AI Hardware': 'AI Infrastructure/GPUs', 'AI Hardware/GPUs': 'AI Infrastructure/GPUs', OpenClaw: 'OpenClaw/BOTs', Harnesses: 'Harness Engineering', 'AI Incidents': 'Global AI Incidents', 'Transformers / Attention': 'Transformers', 'Transformers/Attention': 'Transformers', 'Agents & MCP': 'Agents', 'AI Solutions Architecture': 'AI Sol. Architecture' };
 const rn = t => TOPIC_RENAMED[t] ?? t;
