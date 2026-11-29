@@ -468,7 +468,7 @@ html { scrollbar-gutter: stable; } /* keep room for the scrollbar so opening a l
 /* one page, two views: AI Certification (exams) and Learn & Certify Plan (personal plan) */
 #certs.mode-plan .only-cert, #certs:not(.mode-plan) .only-plan { display: none !important; }
 .home-last { margin-top: 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); } .home-last .home-card { grid-column: -2; } /* Suggestion / Complaint: own row, far right */
-.hero { background: #ccf5d9; border-color: #86efac; color: #14532d; margin-bottom: 6px; } .hero .brand { color: #1a73e8; } /* very light green welcome box, same in dark mode, with dark text so it stays readable */
+.hero { background: #ccf5d9; border-color: #86efac; color: #14532d; margin-bottom: 3px; } .hero .brand { color: #1a73e8; } /* very light green welcome box, same in dark mode, with dark text so it stays readable */
 .home-benefits strong { color: var(--good); } /* same green as the subscription row top line */
 .iv-filter { gap: 2px 12px; margin: 6px 0 8px; } .iv-filter fieldset { padding-top: 0; padding-bottom: 3px; } /* tighter sections on Interview prep */
 .iv-avail input[name="count"] { border: 2px solid var(--accent); } /* blue like the test page count box */
