@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>You Can Du AI</title>
 <meta name="description" content="Build a knowledge base on AI hardware, sizing, generative AI, LLMs and AI engineering, then test yourself.">
-<link rel="stylesheet" href="style.css?v=388">
+<link rel="stylesheet" href="style.css?v=389">
 </head>
 <body>
 <header>
@@ -229,6 +229,10 @@
         <label>Level (difficulty) <select id="cert-level"><option value="">All levels</option></select></label>
         <label>Search <input type="search" id="cert-search" placeholder="Exam name, code, topic…"></label>
       </div>
+      <div class="row cert-plan-row">
+        <label>Certification <select id="cert-plan-pick"><option value="">Choose…</option></select></label>
+        <button type="button" class="primary" id="cert-plan-add" data-plan-add-cert="" disabled>Add this certification to my Learn &amp; Certify Plan</button>
+      </div>
     </details>
     <div class="grid only-cert">
       <details class="card fold"><summary><h2>How to register</h2></summary><ol id="certs-register" class="advice"></ol></details>
@@ -421,6 +425,6 @@
     </div>
   </section>
 </main>
-<script type="module" src="app.js?v=388"></script>
+<script type="module" src="app.js?v=389"></script>
 </body>
 </html>

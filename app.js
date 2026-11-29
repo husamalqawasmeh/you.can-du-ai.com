@@ -1,5 +1,5 @@
-import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=388';
-import { ADMIN_HASH } from './admin-hash.js?v=388';
+import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=389';
+import { ADMIN_HASH } from './admin-hash.js?v=389';
 
 const ADMIN_EMAIL = 'admin@can-du-ai.com';
 const PUBLIC_TABS = new Set(['home', 'interview', 'improve', 'settings']); // open without signing in
@@ -305,6 +305,8 @@ async function loadCerts() {
   let c;
   try { c = await (await fetch('certs.json?v=4')).json(); } catch { $('#certs-list').innerHTML = '<p class="muted">Could not load certifications.</p>'; return; }
   CERTS = c.certs; renderPlan();
+  $('#cert-plan-pick').innerHTML += CERTS.slice().sort((x, y) => certTitle(x).localeCompare(certTitle(y))).map(x => opt(certKey(x), certTitle(x))).join('');
+  $('#cert-plan-pick').onchange = e => { const b = $('#cert-plan-add'); b.dataset.planAddCert = e.target.value; b.disabled = !e.target.value; b.textContent = 'Add this certification to my Learn & Certify Plan'; }; // the shared add handler does the rest
   $('#certs-checked').textContent = `Last checked: ${c.checked}.`;
   $('#certs-register').innerHTML = c.howToRegister.map(s => `<li>${esc(s)}</li>`).join('');
   $('#certs-buy').innerHTML = c.whatToBuy.map(s => `<li>${esc(s)}</li>`).join('');
@@ -1491,7 +1493,7 @@ fillAccount();
 db = load();
 planHomeSum();
 let seed = {};
-try { seed = await (await fetch('seed.json?v=388')).json(); } catch { /* offline: run with what's saved */ }
+try { seed = await (await fetch('seed.json?v=389')).json(); } catch { /* offline: run with what's saved */ }
 // renamed topics: move saved items, courses and test history to the new name
 const TOPIC_RENAMED = { 'AI Infra./GPUs': 'AI Infrastructure/GPUs', 'AI Hardware': 'AI Infrastructure/GPUs', 'AI Hardware/GPUs': 'AI Infrastructure/GPUs', OpenClaw: 'OpenClaw/BOTs', Harnesses: 'Harness Engineering', 'AI Incidents': 'Global AI Incidents', 'Transformers / Attention': 'Transformers', 'Transformers/Attention': 'Transformers', 'Agents & MCP': 'Agents', 'AI Solutions Architecture': 'AI Sol. Architecture' };
 const rn = t => TOPIC_RENAMED[t] ?? t;
