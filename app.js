@@ -1,5 +1,5 @@
-import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=426';
-import { ADMIN_HASH } from './admin-hash.js?v=426';
+import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=427';
+import { ADMIN_HASH } from './admin-hash.js?v=427';
 
 const ADMIN_EMAIL = 'admin@can-du-ai.com';
 const PUBLIC_TABS = new Set(['home', 'interview', 'improve', 'settings']); // open without signing in
@@ -1478,6 +1478,7 @@ $('#contact-form').onsubmit = e => {
   try { localStorage.setItem(PROFILES_KEY, JSON.stringify(all)); } catch { return acctMsg('Could not save on this browser (storage blocked or full).'); }
   acctMsg('Saved.', true);
 };
+document.querySelector('.hero-feedback').onclick = () => showTab('improve');
 $('#settings').onclick = e => { const b = e.target.closest('[data-goto]'); if (b) showTab(b.dataset.goto); };
 $('#signout').onclick = () => { try { localStorage.removeItem(USER_KEY); } catch {} location.reload(); };
 const MAIL = {
@@ -1503,7 +1504,7 @@ fillAccount();
 db = load();
 planHomeSum();
 let seed = {};
-try { seed = await (await fetch('seed.json?v=426')).json(); } catch { /* offline: run with what's saved */ }
+try { seed = await (await fetch('seed.json?v=427')).json(); } catch { /* offline: run with what's saved */ }
 // renamed topics: move saved items, courses and test history to the new name
 const TOPIC_RENAMED = { 'AI Infra./GPUs': 'AI Infrastructure/GPUs', 'AI Hardware': 'AI Infrastructure/GPUs', 'AI Hardware/GPUs': 'AI Infrastructure/GPUs', OpenClaw: 'OpenClaw/BOTs', Harnesses: 'Harness Engineering', 'AI Incidents': 'Global AI Incidents', 'Transformers / Attention': 'Transformers', 'Transformers/Attention': 'Transformers', 'Agents & MCP': 'Agents', 'AI Solutions Architecture': 'AI Solution Architecture', 'AI Sol. Architecture': 'AI Solution Architecture' };
 const rn = t => TOPIC_RENAMED[t] ?? t;
