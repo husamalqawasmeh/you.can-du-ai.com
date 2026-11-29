@@ -1,5 +1,5 @@
-import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=402';
-import { ADMIN_HASH } from './admin-hash.js?v=402';
+import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=403';
+import { ADMIN_HASH } from './admin-hash.js?v=403';
 
 const ADMIN_EMAIL = 'admin@can-du-ai.com';
 const PUBLIC_TABS = new Set(['home', 'interview', 'improve', 'settings']); // open without signing in
@@ -1078,22 +1078,22 @@ $('#yt-save').onclick = () => {
 // ---------- interview prep (questions in interview.json) ----------
 // how relevant each interview topic is to each job (3 = core, 1 = useful, missing = not needed)
 const IV_JOBS = {
-  'General (AI literacy)': { 'AI industry and news': 3, 'Behavioral and experience': 3, 'Automation / AI tools': 2, 'Agents/MCP/Tool-use': 1, 'RAG and retrieval': 1, 'AI H/W & Semiconductors': 1, 'ML & DL': 1, 'Evals': 1, 'AI Strategy': 2, 'AI Governance': 2, 'AI Risk Management': 2, 'LLM / VLM / SLM / ALM': 2, 'AI Product management': 2, 'AI Project management': 2, 'Transformers / GANs / VAEs': 1, 'Prompt Engineering': 2 },
-  'AI Business Partner': { 'AI industry and news': 3, 'Behavioral and experience': 3, 'Agents/MCP/Tool-use': 1, 'Automation / AI tools': 1, 'Evals': 1, 'AI Strategy': 3, 'AI Governance': 1, 'AI Risk Management': 1, 'LLM / VLM / SLM / ALM': 1, 'AI Product management': 2, 'AI Project management': 2 },
-  'AI Strategy/Consult': { 'AI industry and news': 3, 'Behavioral and experience': 2, 'AI H/W & Semiconductors': 1, 'Agents/MCP/Tool-use': 1, 'Evals': 2, 'AI Strategy': 3, 'AI Governance': 2, 'AI Risk Management': 2, 'LLM / VLM / SLM / ALM': 1, 'AI Product management': 2, 'AI Project management': 2 },
-  'AI Engineer': { 'RAG and retrieval': 3, 'Agents/MCP/Tool-use': 3, 'System/Product design': 3, 'Automation / AI tools': 2, 'Behavioral and experience': 2, 'ML & DL': 1, 'AI H/W & Semiconductors': 1, 'AI industry and news': 1, 'Evals': 3, 'AI Strategy': 1, 'AI Governance': 1, 'AI Risk Management': 1, 'LLM / VLM / SLM / ALM': 3, 'Model Fine-tuning': 2, 'AI Product management': 1, 'AI Project management': 1, 'Transformers / GANs / VAEs': 1, 'Prompt Engineering': 2, 'Loop Engineering': 2, 'AI Security': 2 },
+  'General (AI literacy)': { 'AI industry and news': 3, 'Behavioral and experience': 3, 'Automation / AI tools': 2, 'Tool Use': 1, 'RAG and retrieval': 1, 'AI H/W & Semiconductors': 1, 'ML & DL': 1, 'Evals': 1, 'AI Strategy': 2, 'AI Governance': 2, 'AI Risk Management': 2, 'LLM / VLM / SLM / ALM': 2, 'AI Product management': 2, 'AI Project management': 2, 'Transformers / GANs / VAEs': 1, 'Prompt Engineering': 2 },
+  'AI Business Partner': { 'AI industry and news': 3, 'Behavioral and experience': 3, 'Tool Use': 1, 'Automation / AI tools': 1, 'Evals': 1, 'AI Strategy': 3, 'AI Governance': 1, 'AI Risk Management': 1, 'LLM / VLM / SLM / ALM': 1, 'AI Product management': 2, 'AI Project management': 2 },
+  'AI Strategy/Consult': { 'AI industry and news': 3, 'Behavioral and experience': 2, 'AI H/W & Semiconductors': 1, 'Tool Use': 1, 'Evals': 2, 'AI Strategy': 3, 'AI Governance': 2, 'AI Risk Management': 2, 'LLM / VLM / SLM / ALM': 1, 'AI Product management': 2, 'AI Project management': 2 },
+  'AI Engineer': { 'RAG and retrieval': 3, 'Tool Use': 3, 'System/Product design': 3, 'Automation / AI tools': 2, 'Behavioral and experience': 2, 'ML & DL': 1, 'AI H/W & Semiconductors': 1, 'AI industry and news': 1, 'Evals': 3, 'AI Strategy': 1, 'AI Governance': 1, 'AI Risk Management': 1, 'LLM / VLM / SLM / ALM': 3, 'Model Fine-tuning': 2, 'AI Product management': 1, 'AI Project management': 1, 'Transformers / GANs / VAEs': 1, 'Prompt Engineering': 2, 'Loop Engineering': 2, 'AI Security': 2 },
   'ML Engineer': { 'ML & DL': 3, 'System/Product design': 3, 'Evals': 2, 'Automation / AI tools': 2, 'AI H/W & Semiconductors': 1, 'RAG and retrieval': 1, 'Behavioral and experience': 1, 'LLM / VLM / SLM / ALM': 2, 'Model Fine-tuning': 2, 'Transformers / GANs / VAEs': 2 },
-  'Gen. AI Engineer': { 'RAG and retrieval': 3, 'Agents/MCP/Tool-use': 3, 'System/Product design': 2, 'AI H/W & Semiconductors': 2, 'ML & DL': 1, 'Behavioral and experience': 1, 'Automation / AI tools': 1, 'AI industry and news': 1, 'Evals': 3, 'LLM / VLM / SLM / ALM': 3, 'Model Fine-tuning': 3, 'Transformers / GANs / VAEs': 2, 'Prompt Engineering': 2, 'Loop Engineering': 2, 'AI Security': 2 },
+  'Gen. AI Engineer': { 'RAG and retrieval': 3, 'Tool Use': 3, 'System/Product design': 2, 'AI H/W & Semiconductors': 2, 'ML & DL': 1, 'Behavioral and experience': 1, 'Automation / AI tools': 1, 'AI industry and news': 1, 'Evals': 3, 'LLM / VLM / SLM / ALM': 3, 'Model Fine-tuning': 3, 'Transformers / GANs / VAEs': 2, 'Prompt Engineering': 2, 'Loop Engineering': 2, 'AI Security': 2 },
   'AI Infra. Engineer': { 'AI H/W & Semiconductors': 3, 'System/Product design': 3, 'Automation / AI tools': 2, 'Evals': 1, 'Behavioral and experience': 1, 'LLM / VLM / SLM / ALM': 1, 'AI Security': 2 },
   'MLOps Engineer': { 'System/Product design': 3, 'Automation / AI tools': 3, 'Evals': 2, 'ML & DL': 2, 'AI H/W & Semiconductors': 1, 'Behavioral and experience': 1, 'AI Risk Management': 1, 'LLM / VLM / SLM / ALM': 1, 'Model Fine-tuning': 1, 'AI Security': 2 },
   'Data Scientist': { 'ML & DL': 3, 'Evals': 3, 'Decision Models': 3, 'Behavioral and experience': 2, 'AI Strategy': 1, 'LLM / VLM / SLM / ALM': 1, 'Model Fine-tuning': 1, 'AI Product management': 1, 'AI Project management': 1, 'Transformers / GANs / VAEs': 1 },
   'Data Engineer': { 'System/Product design': 3, 'Automation / AI tools': 2, 'RAG and retrieval': 3, 'AI Governance': 2, 'Context Engineering': 2, 'ML & DL': 1, 'Evals': 1, 'AI Risk Management': 1, 'Behavioral and experience': 1, 'AI Security': 1 },
-  'AI Solutions Architect': { 'System/Product design': 3, 'RAG and retrieval': 2, 'Agents/MCP/Tool-use': 2, 'AI H/W & Semiconductors': 2, 'Automation / AI tools': 2, 'Behavioral and experience': 1, 'Evals': 1, 'AI Strategy': 2, 'AI Governance': 2, 'AI Risk Management': 2, 'LLM / VLM / SLM / ALM': 2, 'AI Product management': 2, 'AI Project management': 2, 'Transformers / GANs / VAEs': 1, 'Prompt Engineering': 1, 'Loop Engineering': 1, 'AI Security': 2 },
-  'AI Project Manager': { 'Behavioral and experience': 3, 'System/Product design': 2, 'Automation / AI tools': 1, 'Agents/MCP/Tool-use': 1, 'AI industry and news': 1, 'Evals': 2, 'AI Strategy': 2, 'AI Governance': 1, 'AI Risk Management': 2, 'LLM / VLM / SLM / ALM': 1, 'AI Product management': 2, 'AI Project management': 3 },
-  'AI Product Manager': { 'Behavioral and experience': 3, 'AI industry and news': 2, 'Agents/MCP/Tool-use': 2, 'RAG and retrieval': 1, 'System/Product design': 1, 'Evals': 2, 'AI Strategy': 2, 'AI Governance': 2, 'AI Risk Management': 2, 'LLM / VLM / SLM / ALM': 1, 'AI Product management': 3, 'AI Project management': 2, 'Prompt Engineering': 1, 'AI Security': 1 },
-  'Automation/AI Dev.': { 'Automation / AI tools': 3, 'Agents/MCP/Tool-use': 2, 'System/Product design': 2, 'Behavioral and experience': 2, 'RAG and retrieval': 1, 'LLM / VLM / SLM / ALM': 1, 'Prompt Engineering': 2, 'Loop Engineering': 2, 'AI Security': 1 },
-  'AI Risk Management': { 'Agents/MCP/Tool-use': 2, 'Behavioral and experience': 1, 'AI industry and news': 1, 'System/Product design': 1, 'ML & DL': 1, 'Evals': 3, 'AI Strategy': 1, 'AI Governance': 3, 'AI Risk Management': 3, 'Model Fine-tuning': 2, 'AI Product management': 1, 'AI Project management': 1, 'AI Security': 3 },
-  'AI Governance': { 'AI industry and news': 2, 'Behavioral and experience': 2, 'Agents/MCP/Tool-use': 1, 'Evals': 3, 'AI Strategy': 2, 'AI Governance': 3, 'AI Risk Management': 3, 'LLM / VLM / SLM / ALM': 1, 'Model Fine-tuning': 1, 'AI Product management': 1, 'AI Project management': 1, 'AI Security': 2 },
+  'AI Solutions Architect': { 'System/Product design': 3, 'RAG and retrieval': 2, 'Tool Use': 2, 'AI H/W & Semiconductors': 2, 'Automation / AI tools': 2, 'Behavioral and experience': 1, 'Evals': 1, 'AI Strategy': 2, 'AI Governance': 2, 'AI Risk Management': 2, 'LLM / VLM / SLM / ALM': 2, 'AI Product management': 2, 'AI Project management': 2, 'Transformers / GANs / VAEs': 1, 'Prompt Engineering': 1, 'Loop Engineering': 1, 'AI Security': 2 },
+  'AI Project Manager': { 'Behavioral and experience': 3, 'System/Product design': 2, 'Automation / AI tools': 1, 'Tool Use': 1, 'AI industry and news': 1, 'Evals': 2, 'AI Strategy': 2, 'AI Governance': 1, 'AI Risk Management': 2, 'LLM / VLM / SLM / ALM': 1, 'AI Product management': 2, 'AI Project management': 3 },
+  'AI Product Manager': { 'Behavioral and experience': 3, 'AI industry and news': 2, 'Tool Use': 2, 'RAG and retrieval': 1, 'System/Product design': 1, 'Evals': 2, 'AI Strategy': 2, 'AI Governance': 2, 'AI Risk Management': 2, 'LLM / VLM / SLM / ALM': 1, 'AI Product management': 3, 'AI Project management': 2, 'Prompt Engineering': 1, 'AI Security': 1 },
+  'Automation/AI Dev.': { 'Automation / AI tools': 3, 'Tool Use': 2, 'System/Product design': 2, 'Behavioral and experience': 2, 'RAG and retrieval': 1, 'LLM / VLM / SLM / ALM': 1, 'Prompt Engineering': 2, 'Loop Engineering': 2, 'AI Security': 1 },
+  'AI Risk Management': { 'Tool Use': 2, 'Behavioral and experience': 1, 'AI industry and news': 1, 'System/Product design': 1, 'ML & DL': 1, 'Evals': 3, 'AI Strategy': 1, 'AI Governance': 3, 'AI Risk Management': 3, 'Model Fine-tuning': 2, 'AI Product management': 1, 'AI Project management': 1, 'AI Security': 3 },
+  'AI Governance': { 'AI industry and news': 2, 'Behavioral and experience': 2, 'Tool Use': 1, 'Evals': 3, 'AI Strategy': 2, 'AI Governance': 3, 'AI Risk Management': 3, 'LLM / VLM / SLM / ALM': 1, 'Model Fine-tuning': 1, 'AI Product management': 1, 'AI Project management': 1, 'AI Security': 2 },
 };
 let ivAll = [];
 const ivForm = $('#iv-filter');
@@ -1144,11 +1144,11 @@ function updateIvMatch() {
 ivForm.addEventListener('change', updateIvMatch);
 async function loadInterview() {
   let p;
-  try { p = await (await fetch('interview.json?v=63')).json(); } catch { $('#iv-list').innerHTML = '<li class="muted">Could not load the questions.</li>'; return; }
+  try { p = await (await fetch('interview.json?v=64')).json(); } catch { $('#iv-list').innerHTML = '<li class="muted">Could not load the questions.</li>'; return; }
   // admin-added bank questions go after the open questions, before the exercises
   const k = p.questions.findIndex(q => q.match || q.terms || q.companies);
   const onPage = new Set(p.questions.map(q => q.id).filter(Boolean));
-  p.questions.splice(k < 0 ? p.questions.length : k, 0, ...ivAdded().filter(q => !onPage.has(q.id)).map(q => ({ ...q, topics: q.topics ?? [q.category, q.topic].filter(Boolean) })));
+  p.questions.splice(k < 0 ? p.questions.length : k, 0, ...ivAdded().filter(q => !onPage.has(q.id)).map(q => ({ ...q, topics: (q.topics ?? [q.category, q.topic].filter(Boolean)).map(t => IV_TOPIC_ALIAS[t] ?? t) }))); // renamed topics reach questions saved earlier
   ivAll = p.questions;
   renderIvJobs();
   renderIvTopics();
@@ -1157,11 +1157,11 @@ async function loadInterview() {
 }
 // topic columns: hardware and infrastructure, ML and engineering, Gen AI and LLMs, strategy, governance, management and behaviour
 // test topics shown under their merged interview name
-const IV_TOPIC_ALIAS = { Transformers: 'Transformers / GANs / VAEs', 'AI Hardware': 'AI H/W & Semiconductors', 'Agents & MCP': 'Agents/MCP/Tool-use', LLMs: 'LLM / VLM / SLM / ALM', Harnesses: 'Harnesses Engineering' };
+const IV_TOPIC_ALIAS = { Transformers: 'Transformers / GANs / VAEs', 'AI Hardware': 'AI H/W & Semiconductors', 'Agents & MCP': 'Tool Use', 'Agents/MCP/Tool-use': 'Tool Use', LLMs: 'LLM / VLM / SLM / ALM', Harnesses: 'Harnesses Engineering' };
 const IV_TOPIC_COLS = [
   ['AI Engineering', 'AI H/W & Semiconductors', 'AI Infrastructure/GPUs', 'Transformers / GANs / VAEs', 'AI Sizing', 'System/Product design', 'Automation / AI tools', 'CLI', 'Game Engines'],
   ['Frontier Labs', 'ML & DL', 'Decision Models', 'Model Fine-tuning', 'AI Development', 'Prompt Engineering', 'Context Engineering', 'RAG and retrieval', 'OpenClaw/BOTs', 'Agents'],
-  ['Generative AI', 'LLM / VLM / SLM / ALM', 'Evals', 'Benchmarking', 'Agents/MCP/Tool-use', 'Harnesses Engineering', 'OpenClaw', 'OpenClaw/Loop Eng.', 'Loop Engineering'],
+  ['Generative AI', 'LLM / VLM / SLM / ALM', 'Evals', 'Benchmarking', 'Tool Use', 'Harnesses Engineering', 'OpenClaw', 'OpenClaw/Loop Eng.', 'Loop Engineering'],
   ['AI Strategy', 'AI Governance', 'AI Risk Management', 'AI Security', 'AI Incidents', 'AI Product management', 'AI Project management', 'AI Sol. Architecture', 'Global AI Incidents', 'AI industry and news', 'Behavioral and experience'],
 ];
 // topic tick boxes: the "Take a test" topics plus the interview themes, in the four columns above
@@ -1183,7 +1183,7 @@ const IV_KEY = 'ycda-iv-added';
 function ivAdded() { try { return JSON.parse(localStorage.getItem(IV_KEY)) || []; } catch { return []; } }
 let ivBank = [];
 async function loadIvBank() {
-  try { ivBank = (await (await fetch('iv-bank.json?v=11')).json()).questions; } catch { $('#ivbank').innerHTML = '<p class="muted">Could not load the question bank.</p>'; return; }
+  try { ivBank = (await (await fetch('iv-bank.json?v=12')).json()).questions; } catch { $('#ivbank').innerHTML = '<p class="muted">Could not load the question bank.</p>'; return; }
   renderIvBank();
 }
 function renderIvBank() {
@@ -1502,7 +1502,7 @@ fillAccount();
 db = load();
 planHomeSum();
 let seed = {};
-try { seed = await (await fetch('seed.json?v=402')).json(); } catch { /* offline: run with what's saved */ }
+try { seed = await (await fetch('seed.json?v=403')).json(); } catch { /* offline: run with what's saved */ }
 // renamed topics: move saved items, courses and test history to the new name
 const TOPIC_RENAMED = { 'AI Infra./GPUs': 'AI Infrastructure/GPUs', 'AI Hardware': 'AI Infrastructure/GPUs', 'AI Hardware/GPUs': 'AI Infrastructure/GPUs', OpenClaw: 'OpenClaw/BOTs', Harnesses: 'Harness Engineering', 'AI Incidents': 'Global AI Incidents', 'Transformers / Attention': 'Transformers', 'Transformers/Attention': 'Transformers', 'Agents & MCP': 'Agents', 'AI Solutions Architecture': 'AI Sol. Architecture' };
 const rn = t => TOPIC_RENAMED[t] ?? t;

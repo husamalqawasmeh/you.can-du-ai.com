@@ -144,49 +144,49 @@
     },
     {
       "id": "bank-agents-and-tool-use-1",
-      "category": "Agents/MCP/Tool-use",
+      "category": "Tool Use",
       "q": "Design an AI agent that books meetings using a calendar API. What can go wrong?",
       "followup": "Why must risky actions require human confirmation?"
     },
     {
       "id": "bank-agents-and-tool-use-2",
-      "category": "Agents/MCP/Tool-use",
+      "category": "Tool Use",
       "q": "How do you decide when an agent should stop?",
       "followup": "Why are step limits and budgets needed even with a smart model?"
     },
     {
       "id": "bank-agents-and-tool-use-3",
-      "category": "Agents/MCP/Tool-use",
+      "category": "Tool Use",
       "q": "When is a simple workflow better than an autonomous agent?",
       "followup": "Why do many production systems start as fixed workflows?"
     },
     {
       "id": "bank-agents-and-tool-use-4",
-      "category": "Agents/MCP/Tool-use",
+      "category": "Tool Use",
       "q": "How would you defend an agent against prompt injection from web pages or emails?",
       "followup": "Why is it dangerous to let retrieved content give instructions?"
     },
     {
       "id": "bank-agents-and-tool-use-6",
-      "category": "Agents/MCP/Tool-use",
+      "category": "Tool Use",
       "q": "How do you design tool descriptions and schemas so the model calls tools correctly?",
       "followup": "Why are clear tool names and error messages part of prompt design?"
     },
     {
       "id": "bank-agents-and-tool-use-7",
-      "category": "Agents/MCP/Tool-use",
+      "category": "Tool Use",
       "q": "How would you debug an agent that loops or repeats the same tool call?",
       "followup": "Why is tracing every step essential for agents?"
     },
     {
       "id": "bank-agents-and-tool-use-8",
-      "category": "Agents/MCP/Tool-use",
+      "category": "Tool Use",
       "q": "Single agent or multi-agent: how do you choose?",
       "followup": "Why does adding more agents often add cost and failure points?"
     },
     {
       "id": "bank-agents-and-tool-use-9",
-      "category": "Agents/MCP/Tool-use",
+      "category": "Tool Use",
       "q": "How do you give an agent memory across sessions?",
       "followup": "Why is deciding what to forget as important as what to remember?"
     },
