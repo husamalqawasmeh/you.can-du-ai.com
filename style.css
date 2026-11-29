@@ -204,7 +204,9 @@ a.button { text-decoration: none; }
 .cert-samples ul { margin: 0 0 4px; }
 #test-config .checks .cnt { margin-inline-start: auto; padding: 0 6px 0 8px; font-size: .78em; color: var(--muted); font-variant-numeric: tabular-nums; }
 /* course form: wide Topic box, the other four 20% narrower */
-#gen-form .row > label { flex: 1 1 0; min-width: 110px; }
+#gen-form .row > label { flex: 0 0 auto; min-width: 0; } /* compact boxes; topics take the rest */
+#gen-form .row > label input[type=number] { width: 5.5em; }
+#gen-form .row > label select { width: auto; }
 #gen-form .row > :first-child { flex: 2.25 1 0; min-width: 240px; }
 /* course form: multi-topic picker (dropdown of tick boxes) */
 .topic-pick { display: flex; flex-direction: column; gap: 2px; }
