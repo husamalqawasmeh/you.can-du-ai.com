@@ -14168,6 +14168,36 @@
       "answer": "CPU → General-purpose cores for logic, the operating system and data preparation; GPU → Thousands of parallel cores: the flexible workhorse for training and inference; TPU → Google's custom matrix-math chip for training and serving models on Google Cloud; NPU → Low-power AI block in phones and laptops for on-device inference; LPU → Groq's inference chip that uses on-chip SRAM for very fast LLM token generation",
       "explanation": "CPUs handle general logic; GPUs are flexible parallel engines; TPUs are Google's matrix-math ASICs; NPUs run small models on devices to save power; LPUs (Groq) trade large external memory for on-chip SRAM to generate tokens very fast.",
       "sourceId": ""
+    },
+    {
+      "id": "q-dev-tensor-1",
+      "topic": "AI Development",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "In deep learning, what is a tensor?",
+      "options": [
+        "A multi-dimensional array of numbers (scalar, vector, matrix and higher)",
+        "A special GPU chip for matrix math",
+        "A type of activation function",
+        "A loss function used for classification"
+      ],
+      "answer": "A multi-dimensional array of numbers (scalar, vector, matrix and higher)",
+      "explanation": "A tensor is the basic data container in frameworks like PyTorch and TensorFlow: a scalar is a 0-D tensor, a vector 1-D, a matrix 2-D, and a batch of colour images is a 4-D tensor (batch, channels, height, width)."
+    },
+    {
+      "id": "q-dev-gd-1",
+      "topic": "AI Development",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What does gradient descent do when training a neural network?",
+      "options": [
+        "Updates the weights step by step in the direction that reduces the loss",
+        "Removes neurons that are not useful",
+        "Splits the data into training and test sets",
+        "Increases the learning rate until the loss stops changing"
+      ],
+      "answer": "Updates the weights step by step in the direction that reduces the loss",
+      "explanation": "Gradient descent computes the gradient (slope) of the loss with respect to each weight and moves the weights a small step, set by the learning rate, in the opposite direction, so the loss goes down."
     }
   ]
 }

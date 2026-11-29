@@ -1157,6 +1157,22 @@
       ]
     },
     {
+      "q": "What is a tensor, and why is it the basic building block of deep learning?",
+      "followup": "What shape would a batch of 32 colour images of 224 x 224 pixels have, and what happens if shapes do not match?",
+      "answer": "A tensor is a multi-dimensional array of numbers. A single number (scalar) is a 0-D tensor, a list (vector) is 1-D, a table (matrix) is 2-D, and anything with more axes is a higher-order tensor.\n\nEverything in a neural network is a tensor: the inputs (text tokens, image pixels, audio samples), the weights, the activations between layers and the gradients. Frameworks such as PyTorch, TensorFlow and JAX are built around tensors.\n\nWhy it matters: tensors can be processed in parallel on GPUs and TPUs, which is what makes training fast. Each tensor also has a shape (for example [batch, sequence length, hidden size] in an LLM), a data type (FP32, BF16, FP8, INT8, which drives memory and speed) and a device (CPU or GPU).\n\nFollow-up: a batch of 32 colour images is [32, 3, 224, 224] (batch, channels, height, width) in PyTorch. If shapes do not match, matrix multiplication fails with a shape error, so most debugging in deep learning is checking shapes.",
+      "topics": [
+        "ML & DL"
+      ]
+    },
+    {
+      "q": "Explain gradient descent. What is the learning rate, and what are batch, stochastic and mini-batch gradient descent?",
+      "followup": "What happens if the learning rate is too high or too low, and how do optimizers like Adam help?",
+      "answer": "Gradient descent is the method used to train most models. The loss measures how wrong the model is. Backpropagation computes the gradient: how much the loss changes when each weight changes. Gradient descent then moves every weight a small step in the opposite direction of its gradient, so the loss goes down, and repeats this many times.\n\nLearning rate: the size of each step. new weight = old weight - learning rate x gradient.\n\nVariants: batch gradient descent uses the whole dataset for each step (accurate but slow and memory-heavy); stochastic gradient descent (SGD) uses one example per step (fast but noisy); mini-batch gradient descent uses a small batch, for example 32 to 4096 examples, and is what everyone uses in practice because it fits GPUs well.\n\nFollow-up: too high a learning rate makes the loss jump around or explode; too low makes training very slow or stuck. Teams use learning-rate warm-up and decay schedules. Optimizers such as Momentum, RMSProp, Adam and AdamW adapt the step for each weight and smooth out noise, which makes training faster and more stable. Large networks rarely get stuck in bad local minima; saddle points and flat regions are the more common problem.",
+      "topics": [
+        "ML & DL"
+      ]
+    },
+    {
       "q": "Name examples of automation software, then pick one and talk about it: what it automates, how it works and how you have used it (or would use it).",
       "followup": "Why would you choose that tool over the alternatives, and where would you add AI or a human check to the workflow?",
       "unit": "tools",
