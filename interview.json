@@ -1133,6 +1133,30 @@
       "answer": "A world model learns from video and actions to generate the next frames of an interactive environment. Google DeepMind's Genie 3 (August 2025) was its first to run in real time, at about 720p and 24 frames per second, with consistency for a few minutes. A game engine such as Unreal or Unity instead simulates the world from explicit assets, rules and physics code, so it is exact, repeatable and controllable. World models create varied environments instantly but forget details, cannot guarantee rules and are costly to run.\n\nI would use world models for rapid prototyping, concept exploration and generating diverse training environments for robots and agents. I would not use them for shipped games, competitive gameplay or anything that needs exact, repeatable rules; there, engines stay, with AI helping through neural upscaling such as DLSS, procedural content, coding help and LLM-driven characters."
     },
     {
+      "q": "What is Physical AI, and how is it different from the generative AI used in chatbots?",
+      "followup": "Why is it harder to build than a text model?",
+      "answer": "Physical AI is AI that senses and acts in the real world: robots, self-driving cars, drones, warehouse and factory machines. It takes in camera, lidar, touch and joint data, understands the scene, decides what to do, and moves motors or wheels.\n\nA chatbot only produces text or images, and a wrong answer can be corrected. A physical system acts in real time, under the laws of physics, and a mistake can break things or hurt people.\n\nWhy it is harder: there is far less training data (no internet of robot actions), the real world is messy and changes, decisions must be fast (tens of milliseconds), and safety must be proven. Teams lean on simulation, demonstrations and careful testing to make up for this.",
+      "topics": [
+        "Physical AI"
+      ]
+    },
+    {
+      "q": "How are robots trained for Physical AI today? Explain simulation, sim-to-real and robot foundation models.",
+      "followup": "What is the \"sim-to-real gap\" and how do teams reduce it?",
+      "answer": "Simulation: the robot practises millions of times in a virtual world (for example NVIDIA Isaac Sim, MuJoCo) where crashes are free. Reinforcement learning works well here because trial and error is cheap.\n\nSim-to-real: moving the learned skill onto the real robot. The gap comes from differences in physics, friction, lighting and sensor noise. Teams reduce it with domain randomization (varying colours, weights, friction and lighting in simulation so the real world looks like just another variation), better physics models, and a little fine-tuning on real data.\n\nLearning from demonstration: people control the robot (teleoperation) or record videos, and the model imitates them.\n\nRobot foundation models: large vision-language-action (VLA) models trained on many robots and tasks, such as Google DeepMind Gemini Robotics, NVIDIA GR00T for humanoids and Physical Intelligence pi0. They take a camera view and an instruction (\"put the cup in the sink\") and output actions, and can be fine-tuned for a new robot with less data.\n\nWorld models (for example NVIDIA Cosmos) generate realistic video of how a scene will change, which creates extra training data and lets a robot \"imagine\" results before acting.",
+      "topics": [
+        "Physical AI"
+      ]
+    },
+    {
+      "q": "What hardware and safety considerations matter when deploying a Physical AI system?",
+      "followup": "Which parts must run on the device instead of in the cloud, and why?",
+      "answer": "On-device compute: control loops and obstacle avoidance must run on the robot (edge AI modules such as NVIDIA Jetson Thor or Orin, or car computers such as NVIDIA DRIVE) because a round trip to the cloud is too slow and the network can drop. The cloud is used for training, fleet updates, heavy planning and monitoring.\n\nSensors and power: cameras, lidar, radar, IMU and force sensors; the battery limits how much compute you can carry, so models are often quantized or distilled.\n\nSafety: a hard-wired emergency stop, speed and force limits near people, fallback behaviour when the model is unsure, and a simple rule-based safety layer that can override the AI. Test in simulation, then in a closed area, then step by step in the real site.\n\nStandards and rules: industrial robot and collaborative robot safety standards (ISO 10218, ISO/TS 15066), functional safety for vehicles (ISO 26262), and AI rules such as the EU AI Act, which treats many of these systems as high risk.\n\nOperations: log every action for incident review, monitor for drift when the environment changes, and plan safe over-the-air updates.",
+      "topics": [
+        "Physical AI"
+      ]
+    },
+    {
       "q": "Name examples of automation software, then pick one and talk about it: what it automates, how it works and how you have used it (or would use it).",
       "followup": "Why would you choose that tool over the alternatives, and where would you add AI or a human check to the workflow?",
       "unit": "tools",
