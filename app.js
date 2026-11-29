@@ -1,5 +1,5 @@
-import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=419';
-import { ADMIN_HASH } from './admin-hash.js?v=419';
+import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=420';
+import { ADMIN_HASH } from './admin-hash.js?v=420';
 
 const ADMIN_EMAIL = 'admin@can-du-ai.com';
 const PUBLIC_TABS = new Set(['home', 'interview', 'improve', 'settings']); // open without signing in
@@ -404,6 +404,7 @@ function planHomeSum() { // home card text; also run at start, before the seed l
   $('#plan-home-sum').textContent = !user ? 'Sign in, then pick certifications and courses and set dates for each.'
     : !plan.length ? 'Pick certifications and courses and set a timeline for each.'
     : `${plan.length} item${plan.length === 1 ? '' : 's'}, ${done} done.` + (left.length ? `\nNext Activity : ${MONTHS[+left[0].end.slice(5, 7) - 1].slice(0, 3).toUpperCase()}` : ' All done!');
+  try { localStorage.setItem('ycda-plan-sum', $('#plan-home-sum').textContent); } catch { /* storage blocked: the card just fills a moment later */ }
 }
 function planAdd(kind, ref, title, start, end) {
   if (db.plan.some(p => p.ref === ref)) { alert(`"${title}" is already in your plan.`); return false; }
@@ -1502,7 +1503,7 @@ fillAccount();
 db = load();
 planHomeSum();
 let seed = {};
-try { seed = await (await fetch('seed.json?v=419')).json(); } catch { /* offline: run with what's saved */ }
+try { seed = await (await fetch('seed.json?v=420')).json(); } catch { /* offline: run with what's saved */ }
 // renamed topics: move saved items, courses and test history to the new name
 const TOPIC_RENAMED = { 'AI Infra./GPUs': 'AI Infrastructure/GPUs', 'AI Hardware': 'AI Infrastructure/GPUs', 'AI Hardware/GPUs': 'AI Infrastructure/GPUs', OpenClaw: 'OpenClaw/BOTs', Harnesses: 'Harness Engineering', 'AI Incidents': 'Global AI Incidents', 'Transformers / Attention': 'Transformers', 'Transformers/Attention': 'Transformers', 'Agents & MCP': 'Agents', 'AI Solutions Architecture': 'AI Sol. Architecture' };
 const rn = t => TOPIC_RENAMED[t] ?? t;
