@@ -1,5 +1,5 @@
-import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=387';
-import { ADMIN_HASH } from './admin-hash.js?v=387';
+import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=388';
+import { ADMIN_HASH } from './admin-hash.js?v=388';
 
 const ADMIN_EMAIL = 'admin@can-du-ai.com';
 const PUBLIC_TABS = new Set(['home', 'interview', 'improve', 'settings']); // open without signing in
@@ -33,7 +33,7 @@ function showTab(name) {
   document.querySelectorAll('.tab').forEach(t => t.hidden = t.id !== name);
   if (db) drawTab(name);
   if (name === 'test') alignChecks();
-  if (name === 'certs') $('#certs-title').textContent = 'AI Certification'; // the plan opener renames it right after
+  if (name === 'certs') { $('#certs-title').textContent = 'AI Certification'; $('#certs').classList.remove('mode-plan'); } // the plan opener switches it right after
   // tools dictionary always opens with every group collapsed (toggle events re-run layoutTools)
   if (name === 'tools') document.querySelectorAll('#tools-list details[open]').forEach(x => x.open = false);
 }
@@ -50,7 +50,7 @@ function alignChecks() {
 }
 $('#test-fold').ontoggle = alignChecks; // columns can only be measured once the box is open
 document.querySelectorAll('nav button[data-tab]').forEach(b => {
-  b.onclick = () => { showTab(b.dataset.tab); if (b.dataset.navPlan !== undefined) $('#certs-title').textContent = 'Learn & Certify Plan'; if (b.dataset.navPlan !== undefined && user) { openPlan(); document.querySelectorAll('nav button').forEach(x => x.classList.toggle('active', x === b)); } };
+  b.onclick = () => { showTab(b.dataset.tab); if (b.dataset.navPlan !== undefined) { $('#certs-title').textContent = 'Learn & Certify Plan'; $('#certs').classList.add('mode-plan'); } if (b.dataset.navPlan !== undefined && user) { openPlan(); document.querySelectorAll('nav button').forEach(x => x.classList.toggle('active', x === b)); } };
   // on the home page, hovering (or tabbing to) a menu button highlights its matching card below
   const hl = on => document.querySelectorAll(b.dataset.navPlan !== undefined ? '.home-card[data-open-plan]' : `.home-card[data-goto="${b.dataset.tab}"]:not([data-open-plan])`).forEach(c => c.classList.toggle('hl', on));
   b.addEventListener('mouseenter', () => hl(true)); b.addEventListener('mouseleave', () => hl(false));
@@ -420,7 +420,7 @@ document.addEventListener('click', e => {
   if (del) { db.plan = db.plan.filter(p => p.id !== del.dataset.planDel); save(); }
   if (cert) {
     const x = CERTS.find(c => certKey(c) === cert.dataset.planAddCert);
-    if (x && planAdd('cert', 'cert:' + certKey(x), certTitle(x), isoDay(), addDays(60))) { cert.textContent = 'Added to my plan ✓ (set dates in the plan above)'; cert.disabled = true; }
+    if (x && planAdd('cert', 'cert:' + certKey(x), certTitle(x), isoDay(), addDays(60))) { cert.textContent = 'Added to my plan ✓ (set dates in Learn & Certify Plan)'; cert.disabled = true; }
   }
 });
 document.addEventListener('change', e => {
@@ -1491,7 +1491,7 @@ fillAccount();
 db = load();
 planHomeSum();
 let seed = {};
-try { seed = await (await fetch('seed.json?v=387')).json(); } catch { /* offline: run with what's saved */ }
+try { seed = await (await fetch('seed.json?v=388')).json(); } catch { /* offline: run with what's saved */ }
 // renamed topics: move saved items, courses and test history to the new name
 const TOPIC_RENAMED = { 'AI Infra./GPUs': 'AI Infrastructure/GPUs', 'AI Hardware': 'AI Infrastructure/GPUs', 'AI Hardware/GPUs': 'AI Infrastructure/GPUs', OpenClaw: 'OpenClaw/BOTs', Harnesses: 'Harness Engineering', 'AI Incidents': 'Global AI Incidents', 'Transformers / Attention': 'Transformers', 'Transformers/Attention': 'Transformers', 'Agents & MCP': 'Agents', 'AI Solutions Architecture': 'AI Sol. Architecture' };
 const rn = t => TOPIC_RENAMED[t] ?? t;

@@ -466,3 +466,5 @@ html { scrollbar-gutter: stable; } /* keep room for the scrollbar so opening a l
 #certs #suggest-body > .card { margin: 0; }
 #certs .objectives-panel { padding-block: 3px; margin: 0 0 5px; } /* same 15px rhythm as the other bars */
 #certs .obj-fold > summary h2 { font-size: 1rem; }
+/* one page, two views: AI Certification (exams) and Learn & Certify Plan (personal plan) */
+#certs.mode-plan .only-cert, #certs:not(.mode-plan) .only-plan { display: none !important; }
