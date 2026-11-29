@@ -448,8 +448,6 @@ details.card.fold[open] { padding-bottom: 10px; }
 .home-sub .home-card { border-top-color: var(--good); } /* green top line for the whole subscription row */
 .home-benefits { cursor: default; }
 .home-benefits:hover { transform: none; }
-.home-wide { grid-column: span 2; } /* Suggestion / Complaint: double width */
-@media (max-width: 500px) { .home-wide { grid-column: auto; } }
 /* matching answers in results: boxed pairs, one per line */
 .ans-pairs { display: grid; grid-template-columns: max-content auto 1fr; gap: 4px 8px; align-items: center; margin: 4px 0 8px; }
 .ans-pairs > .ans-l, .ans-pairs > .ans-r { padding: 3px 10px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--raised); color: var(--text); }
