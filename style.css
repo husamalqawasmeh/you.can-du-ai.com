@@ -459,3 +459,4 @@ details.card.fold[open] { padding-bottom: 10px; }
 @media (max-width: 560px) { .ans-pairs { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); } }
 .home-card[data-goto="test"] strong { color: var(--accent); } /* "Take a test" title in blue */
 .page-title { margin: 0 0 10px; font-size: 1.3rem; }
+html { scrollbar-gutter: stable; } /* keep room for the scrollbar so opening a long box does not shift the page sideways */
