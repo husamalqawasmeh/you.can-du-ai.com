@@ -1,5 +1,5 @@
-import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=422';
-import { ADMIN_HASH } from './admin-hash.js?v=422';
+import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=423';
+import { ADMIN_HASH } from './admin-hash.js?v=423';
 
 const ADMIN_EMAIL = 'admin@can-du-ai.com';
 const PUBLIC_TABS = new Set(['home', 'interview', 'improve', 'settings']); // open without signing in
@@ -133,12 +133,12 @@ function render() {
   drawTab(document.querySelector('.tab:not([hidden])')?.id);
 }
 // shortcut: these topics are placed by name at the owner's request, so renaming one needs this list updated too
-// These three end the right column, top to bottom: AI Sol. Architecture, Global AI Incidents, AI Infrastructure/GPUs. The grid fills row by row, 5 columns.
+// These three end the right column, top to bottom: AI Solution Architecture, Global AI Incidents, AI Infrastructure/GPUs. The grid fills row by row, 5 columns.
 function topicGridOrder(topics, cols = 5) {
   const rest = topics.slice(), pull = t => { const i = rest.indexOf(t); return i < 0 ? null : rest.splice(i, 1)[0]; };
   const n = topics.length, slots = {};
   let k = n - 1;
-  for (const t of ['AI Infrastructure/GPUs', 'Global AI Incidents', 'AI Sol. Architecture'].map(pull).filter(Boolean)) { /* bottom first */ while (k >= 0 && (k % cols !== cols - 1 || slots[k])) k--; if (k >= 0) slots[k--] = t; else rest.push(t); }
+  for (const t of ['AI Infrastructure/GPUs', 'Global AI Incidents', 'AI Solution Architecture'].map(pull).filter(Boolean)) { /* bottom first */ while (k >= 0 && (k % cols !== cols - 1 || slots[k])) k--; if (k >= 0) slots[k--] = t; else rest.push(t); }
   return Array.from({ length: n }, (_, i) => slots[i] ?? rest.shift());
 }
 function drawTest() {
@@ -1163,7 +1163,7 @@ const IV_TOPIC_COLS = [
   ['AI Engineering', 'AI Infrastructure/GPUs', 'Physical AI', 'Transformers / GANs / VAEs', 'AI Sizing', 'System/Product design', 'Automation / AI tools', 'CLI', 'Game Engines'],
   ['Frontier Labs', 'ML & DL', 'AI Development', 'Prompt Engineering', 'Context Engineering', 'Loop Engineering', 'Harness Engineering', 'RAG and retrieval', 'OpenClaw/BOTs', 'Agents'],
   ['Generative AI', 'LLM / VLM / SLM / ALM', 'Decision Models', 'Evals', 'Model Fine-tuning', 'Benchmarking', 'OpenClaw', 'OpenClaw/Loop Eng.', 'MCPs'],
-  ['AI Strategy', 'AI Governance', 'AI Risk Management', 'AI Security', 'AI Incidents', 'AI Product management', 'AI Project management', 'AI Sol. Architecture', 'Global AI Incidents', 'AI industry and news', 'Behavioral and experience'],
+  ['AI Strategy', 'AI Governance', 'AI Risk Management', 'AI Security', 'AI Incidents', 'AI Product management', 'AI Project management', 'AI Solution Architecture', 'Global AI Incidents', 'AI industry and news', 'Behavioral and experience'],
 ];
 // topic tick boxes: the "Take a test" topics plus the interview themes, in the four columns above
 function renderIvTopics() {
@@ -1503,9 +1503,9 @@ fillAccount();
 db = load();
 planHomeSum();
 let seed = {};
-try { seed = await (await fetch('seed.json?v=422')).json(); } catch { /* offline: run with what's saved */ }
+try { seed = await (await fetch('seed.json?v=423')).json(); } catch { /* offline: run with what's saved */ }
 // renamed topics: move saved items, courses and test history to the new name
-const TOPIC_RENAMED = { 'AI Infra./GPUs': 'AI Infrastructure/GPUs', 'AI Hardware': 'AI Infrastructure/GPUs', 'AI Hardware/GPUs': 'AI Infrastructure/GPUs', OpenClaw: 'OpenClaw/BOTs', Harnesses: 'Harness Engineering', 'AI Incidents': 'Global AI Incidents', 'Transformers / Attention': 'Transformers', 'Transformers/Attention': 'Transformers', 'Agents & MCP': 'Agents', 'AI Solutions Architecture': 'AI Sol. Architecture' };
+const TOPIC_RENAMED = { 'AI Infra./GPUs': 'AI Infrastructure/GPUs', 'AI Hardware': 'AI Infrastructure/GPUs', 'AI Hardware/GPUs': 'AI Infrastructure/GPUs', OpenClaw: 'OpenClaw/BOTs', Harnesses: 'Harness Engineering', 'AI Incidents': 'Global AI Incidents', 'Transformers / Attention': 'Transformers', 'Transformers/Attention': 'Transformers', 'Agents & MCP': 'Agents', 'AI Solutions Architecture': 'AI Solution Architecture', 'AI Sol. Architecture': 'AI Solution Architecture' };
 const rn = t => TOPIC_RENAMED[t] ?? t;
 if (db.topics) db.topics = [...new Set(db.topics.map(rn))];
 if (db.topicOrder) db.topicOrder = [...new Set(db.topicOrder.map(rn))];
