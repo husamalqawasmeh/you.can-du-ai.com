@@ -1,5 +1,5 @@
-import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=410';
-import { ADMIN_HASH } from './admin-hash.js?v=410';
+import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=411';
+import { ADMIN_HASH } from './admin-hash.js?v=411';
 
 const ADMIN_EMAIL = 'admin@can-du-ai.com';
 const PUBLIC_TABS = new Set(['home', 'interview', 'improve', 'settings']); // open without signing in
@@ -1108,8 +1108,8 @@ function renderIvJobs() {
 }
 renderIvJobs();
 // questions ranked by their most relevant topic for the chosen jobs (best weight across jobs), then by how many relevant topics they cover
-// question categories by best weight across the ticked jobs; "Relevant" = Core + Important + Useful
-const IV_LEVELS = { Core: l => l === 3, Important: l => l === 2, Useful: l => l === 1, Relevant: l => l >= 1, 'Not relevant': l => l === 0 };
+// question categories by best weight across the ticked jobs; "Only Relevant items" = Core + Important + Useful
+const IV_LEVELS = { Core: l => l === 3, Important: l => l === 2, Useful: l => l === 1, 'Only Relevant items': l => l >= 1 };
 const ivLevels = () => [...ivForm.querySelectorAll('#iv-levels input:checked')].map(c => c.value);
 function ivPick(all, jobs, topics, count, levels = []) {
   const wt = t => Math.max(0, ...jobs.map(j => IV_JOBS[j]?.[t] ?? 0));
@@ -1121,7 +1121,7 @@ function ivPick(all, jobs, topics, count, levels = []) {
     .map((q, i) => ({ q, i, s: score(q), x: +!!(q.match || q.terms || q.companies) })).sort((a, b) => a.x - b.x || b.s - a.s || a.i - b.i).slice(0, count || undefined).map(x => x.q);
 }
 console.assert(ivPick([{ topics: ['AI H/W & Semiconductors'] }, { topics: ['RAG and retrieval'] }], ['Gen. AI Engineer'], [], 1)[0].topics[0] === 'RAG and retrieval', 'ivPick ranking');
-console.assert(ivPick([{ topics: ['CLI'] }, { topics: ['RAG and retrieval'] }], ['Gen. AI Engineer'], [], 0, ['Not relevant']).length === 1, 'ivPick levels');
+console.assert(ivPick([{ topics: ['CLI'] }, { topics: ['RAG and retrieval'] }], ['Gen. AI Engineer'], [], 0, ['Only Relevant items']).length === 1, 'ivPick levels');
 console.assert(ivPick([{ topics: ['RAG and retrieval'] }, { topics: ['AI H/W & Semiconductors'] }], ['AI Strategy/Consult', 'AI Infra. Engineer'], [], 1)[0].topics[0] === 'AI H/W & Semiconductors', 'ivPick multi-job');
 function renderInterview() {
   const topics = [...ivForm.querySelectorAll('#iv-topics input:checked')].map(c => c.value);
@@ -1502,7 +1502,7 @@ fillAccount();
 db = load();
 planHomeSum();
 let seed = {};
-try { seed = await (await fetch('seed.json?v=410')).json(); } catch { /* offline: run with what's saved */ }
+try { seed = await (await fetch('seed.json?v=411')).json(); } catch { /* offline: run with what's saved */ }
 // renamed topics: move saved items, courses and test history to the new name
 const TOPIC_RENAMED = { 'AI Infra./GPUs': 'AI Infrastructure/GPUs', 'AI Hardware': 'AI Infrastructure/GPUs', 'AI Hardware/GPUs': 'AI Infrastructure/GPUs', OpenClaw: 'OpenClaw/BOTs', Harnesses: 'Harness Engineering', 'AI Incidents': 'Global AI Incidents', 'Transformers / Attention': 'Transformers', 'Transformers/Attention': 'Transformers', 'Agents & MCP': 'Agents', 'AI Solutions Architecture': 'AI Sol. Architecture' };
 const rn = t => TOPIC_RENAMED[t] ?? t;
