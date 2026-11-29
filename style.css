@@ -466,3 +466,4 @@ html { scrollbar-gutter: stable; } /* keep room for the scrollbar so opening a l
 #certs .obj-fold > summary h2 { font-size: 1rem; }
 /* one page, two views: AI Certification (exams) and Learn & Certify Plan (personal plan) */
 #certs.mode-plan .only-cert, #certs:not(.mode-plan) .only-plan { display: none !important; }
+.home-last { margin-top: 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); } .home-last .home-card { grid-column: -2; } /* Suggestion / Complaint: own row, far right */
