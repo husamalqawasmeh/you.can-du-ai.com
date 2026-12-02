@@ -14215,6 +14215,106 @@
       ],
       "answer": "All the above are Google products",
       "explanation": "Every product listed is from Google: coding (Jules, Gemini CLI, Firebase Studio, Colab, AI Studio), models (Imagen, Veo, Nano Banana, Lyria, Gemma, Gemini), research (NotebookLM), frameworks and cloud (TensorFlow, Vertex AI), agents (Project Mariner) and Google Labs tools (Opal, Stitch, Flow, Whisk)."
+    },
+    {
+      "id": "q-lab-google-2",
+      "topic": "Frontier Labs",
+      "type": "match",
+      "difficulty": "medium",
+      "prompt": "Connect each Google AI product to what it does.",
+      "pairs": [
+        [
+          "Gemini",
+          "Chat assistant and family of AI models"
+        ],
+        [
+          "Gemini for Google Workspace",
+          "AI inside Gmail, Docs, Sheets and Meet"
+        ],
+        [
+          "Gemini CLI",
+          "AI coding agent in the terminal"
+        ],
+        [
+          "NotebookLM",
+          "Research notebook that answers from your own sources"
+        ],
+        [
+          "Veo",
+          "Video-generation model"
+        ],
+        [
+          "Nano Banana",
+          "Gemini image generation and editing"
+        ],
+        [
+          "Vertex AI",
+          "Cloud platform to build and deploy AI for companies"
+        ],
+        [
+          "Opal",
+          "Build small AI mini-apps without code"
+        ],
+        [
+          "Antigravity",
+          "Agent-first coding IDE"
+        ],
+        [
+          "Gemma",
+          "Open-weights models you can run yourself"
+        ],
+        [
+          "TensorFlow",
+          "Open-source machine learning framework"
+        ],
+        [
+          "Google AI Studio",
+          "Try Gemini models and get an API key"
+        ],
+        [
+          "Jules",
+          "Cloud coding agent that opens GitHub pull requests"
+        ],
+        [
+          "Gemini Code Assist",
+          "Coding helper inside VS Code and JetBrains"
+        ],
+        [
+          "Firebase Studio",
+          "Browser workspace that builds full-stack apps from a prompt"
+        ],
+        [
+          "Google Colab",
+          "Online Python notebooks with free GPUs"
+        ],
+        [
+          "Flow",
+          "AI filmmaking tool that joins scenes into a film"
+        ],
+        [
+          "Imagen",
+          "Text-to-image model"
+        ],
+        [
+          "Lyria",
+          "Music-generation model"
+        ],
+        [
+          "Whisk",
+          "Mixes subject, scene and style images into a new image"
+        ],
+        [
+          "Stitch",
+          "Turns prompts into app and web UI designs"
+        ],
+        [
+          "Project Mariner",
+          "Browser agent that does tasks on websites"
+        ]
+      ],
+      "answer": "Gemini → Chat assistant and family of AI models; Gemini for Google Workspace → AI inside Gmail, Docs, Sheets and Meet; Gemini CLI → AI coding agent in the terminal; NotebookLM → Research notebook that answers from your own sources; Veo → Video-generation model; Nano Banana → Gemini image generation and editing; Vertex AI → Cloud platform to build and deploy AI for companies; Opal → Build small AI mini-apps without code; Antigravity → Agent-first coding IDE; Gemma → Open-weights models you can run yourself; TensorFlow → Open-source machine learning framework; Google AI Studio → Try Gemini models and get an API key; Jules → Cloud coding agent that opens GitHub pull requests; Gemini Code Assist → Coding helper inside VS Code and JetBrains; Firebase Studio → Browser workspace that builds full-stack apps from a prompt; Google Colab → Online Python notebooks with free GPUs; Flow → AI filmmaking tool that joins scenes into a film; Imagen → Text-to-image model; Lyria → Music-generation model; Whisk → Mixes subject, scene and style images into a new image; Stitch → Turns prompts into app and web UI designs; Project Mariner → Browser agent that does tasks on websites",
+      "explanation": "Google AI products by area: assistants and models (Gemini, Gemma, Veo, Imagen, Nano Banana, Lyria), work and research (Gemini for Workspace, NotebookLM), coding (Gemini CLI, Antigravity, Jules, Gemini Code Assist, Firebase Studio, Colab, AI Studio), cloud and frameworks (Vertex AI, TensorFlow), Labs tools (Opal, Flow, Whisk, Stitch) and agents (Project Mariner).",
+      "sourceId": ""
     }
   ]
 }
