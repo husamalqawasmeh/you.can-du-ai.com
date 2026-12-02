@@ -14315,6 +14315,21 @@
       "answer": "Gemini → Chat assistant and family of AI models; Gemini for Google Workspace → AI inside Gmail, Docs, Sheets and Meet; Gemini CLI → AI coding agent in the terminal; NotebookLM → Research notebook that answers from your own sources; Veo → Video-generation model; Nano Banana → Gemini image generation and editing; Vertex AI → Cloud platform to build and deploy AI for companies; Opal → Build small AI mini-apps without code; Antigravity → Agent-first coding IDE; Gemma → Open-weights models you can run yourself; TensorFlow → Open-source machine learning framework; Google AI Studio → Try Gemini models and get an API key; Jules → Cloud coding agent that opens GitHub pull requests; Gemini Code Assist → Coding helper inside VS Code and JetBrains; Firebase Studio → Browser workspace that builds full-stack apps from a prompt; Google Colab → Online Python notebooks with free GPUs; Flow → AI filmmaking tool that joins scenes into a film; Imagen → Text-to-image model; Lyria → Music-generation model; Whisk → Mixes subject, scene and style images into a new image; Stitch → Turns prompts into app and web UI designs; Project Mariner → Browser agent that does tasks on websites",
       "explanation": "Google AI products by area: assistants and models (Gemini, Gemma, Veo, Imagen, Nano Banana, Lyria), work and research (Gemini for Workspace, NotebookLM), coding (Gemini CLI, Antigravity, Jules, Gemini Code Assist, Firebase Studio, Colab, AI Studio), cloud and frameworks (Vertex AI, TensorFlow), Labs tools (Opal, Flow, Whisk, Stitch) and agents (Project Mariner).",
       "sourceId": ""
+    },
+    {
+      "id": "q-hw-asml-euv-1",
+      "topic": "AI Infrastructure/GPUs",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Which famous machine weighs about 180 tons, is built from about 100,000 parts, ships in about 40 containers on three Boeing 747 cargo planes, and costs from about $150 million to $400 million?",
+      "options": [
+        "ASML EUV lithography machine",
+        "NVIDIA DGX SuperPOD",
+        "IBM quantum computer",
+        "TSMC wafer-cleaning robot"
+      ],
+      "answer": "ASML EUV lithography machine",
+      "explanation": "ASML (Netherlands) is the only maker of EUV (extreme ultraviolet) lithography machines, which print the smallest features on chips such as NVIDIA GPUs. A standard EUV machine weighs about 180 tons and costs about $150 to $250 million; the newer High-NA EUV model is about 150 tonnes and costs about $380 to $400 million."
     }
   ]
 }
