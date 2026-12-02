@@ -14330,6 +14330,21 @@
       ],
       "answer": "ASML EUV lithography machine",
       "explanation": "ASML (Netherlands) is the only maker of EUV (extreme ultraviolet) lithography machines, which print the smallest features on chips such as NVIDIA GPUs. A standard EUV machine weighs about 180 tons and costs about $150 to $250 million; the newer High-NA EUV model is about 150 tonnes and costs about $380 to $400 million."
+    },
+    {
+      "id": "q-hw-cpu-gpu-1",
+      "topic": "AI Infrastructure/GPUs",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Why does a mini PC that already has a GPU still need a CPU?",
+      "options": [
+        "The CPU runs the operating system and programs and controls the computer; the GPU only speeds up parallel work like graphics and AI math",
+        "No need for CPU as there is already a better processor which is the GPU",
+        "The CPU is only used to cool down the GPU",
+        "The CPU is only needed to connect to Wi-Fi"
+      ],
+      "answer": "The CPU runs the operating system and programs and controls the computer; the GPU only speeds up parallel work like graphics and AI math",
+      "explanation": "The CPU is the general-purpose brain: it boots the computer, runs the operating system and apps, handles files, networking and logic, and sends work to the GPU. The GPU is not better, just different: thousands of small cores that are very fast at the same math repeated many times (graphics, AI), but it cannot run the computer on its own."
     }
   ]
 }
