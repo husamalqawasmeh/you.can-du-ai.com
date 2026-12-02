@@ -2649,6 +2649,193 @@
       ],
       "url": "https://lobehub.com",
       "released": 2023
+    },
+    {
+      "name": "Google AI Studio",
+      "company": "Google",
+      "category": "Developer platform",
+      "does": "Free web tool to try Gemini models, write and test prompts, build small apps and get a Gemini API key.",
+      "cost": "Free; pay-per-use API",
+      "pros": [
+        "Fastest way to try new Gemini models",
+        "One click to get an API key"
+      ],
+      "cons": [
+        "Free tier data may be used to improve Google products",
+        "Less control than Vertex AI for companies"
+      ],
+      "url": "https://aistudio.google.com",
+      "released": 2023
+    },
+    {
+      "name": "Jules",
+      "company": "Google",
+      "category": "Coding",
+      "does": "Google's coding agent that works on its own in the cloud: it reads your GitHub repo, fixes bugs, writes tests and opens pull requests.",
+      "cost": "Free tier, pay for more",
+      "pros": [
+        "Works in the background on whole tasks",
+        "Connects directly to GitHub"
+      ],
+      "cons": [
+        "Limited daily tasks on the free tier",
+        "Needs careful review of its changes"
+      ],
+      "url": "https://jules.google",
+      "released": 2025
+    },
+    {
+      "name": "Gemini Code Assist",
+      "company": "Google",
+      "category": "Coding",
+      "does": "AI coding helper inside VS Code, JetBrains and Android Studio: code completion, chat and an agent mode.",
+      "cost": "Free for individuals; paid business plans",
+      "pros": [
+        "Generous free tier",
+        "Works in popular code editors"
+      ],
+      "cons": [
+        "Best features on paid plans",
+        "Overlaps with other Google coding tools"
+      ],
+      "url": "https://codeassist.google",
+      "released": 2024
+    },
+    {
+      "name": "Firebase Studio",
+      "company": "Google",
+      "category": "App builder",
+      "does": "Browser-based workspace that builds full-stack and mobile apps from a prompt, with Gemini help and one-click deploy to Firebase.",
+      "cost": "Free tier, pay for more",
+      "pros": [
+        "From idea to running app in the browser",
+        "Built-in hosting and database"
+      ],
+      "cons": [
+        "Ties your app to Firebase and Google Cloud",
+        "Complex apps still need real coding"
+      ],
+      "url": "https://firebase.studio",
+      "released": 2025
+    },
+    {
+      "name": "Google Colab",
+      "company": "Google",
+      "category": "Developer platform",
+      "does": "Free online Python notebooks with GPUs and TPUs, widely used to learn and test machine learning, now with a Gemini assistant.",
+      "cost": "Freemium",
+      "pros": [
+        "Free GPU access to start",
+        "Nothing to install"
+      ],
+      "cons": [
+        "Sessions time out",
+        "Strong GPUs need a paid plan"
+      ],
+      "url": "https://colab.research.google.com",
+      "released": 2017
+    },
+    {
+      "name": "Flow",
+      "company": "Google",
+      "category": "Video",
+      "does": "Google's AI filmmaking tool built on Veo: create clips, keep characters consistent and join scenes into a short film.",
+      "cost": "Paid plans (Google AI Pro / Ultra)",
+      "pros": [
+        "Scene builder for longer stories",
+        "Uses the latest Veo models"
+      ],
+      "cons": [
+        "Needs a paid Google AI plan",
+        "Credits limit how much you can make"
+      ],
+      "url": "https://labs.google/flow",
+      "released": 2025
+    },
+    {
+      "name": "Imagen",
+      "company": "Google",
+      "category": "Image",
+      "does": "Google's text-to-image model, available in Gemini, Vertex AI and the Gemini API.",
+      "cost": "Pay-per-use API; included in Gemini",
+      "pros": [
+        "Photo-realistic images",
+        "Good text inside images"
+      ],
+      "cons": [
+        "Some prompts blocked by safety filters",
+        "Nano Banana is now the main Gemini image tool"
+      ],
+      "url": "https://deepmind.google/models/imagen/",
+      "released": 2022
+    },
+    {
+      "name": "Lyria",
+      "company": "Google",
+      "category": "Music",
+      "does": "Google DeepMind's music-generation model, used in YouTube, Vertex AI and Google's music tools.",
+      "cost": "Pay-per-use API; free in some apps",
+      "pros": [
+        "High-quality instrumental music",
+        "Watermarked with SynthID"
+      ],
+      "cons": [
+        "Limited access outside Google apps",
+        "Short clips"
+      ],
+      "url": "https://deepmind.google/models/lyria/",
+      "released": 2023
+    },
+    {
+      "name": "Whisk",
+      "company": "Google",
+      "category": "Image",
+      "does": "Google Labs tool that mixes images: pick a subject, a scene and a style, and it creates a new image (and short animations).",
+      "cost": "Free",
+      "pros": [
+        "Very easy, no long prompts",
+        "Fun for quick ideas"
+      ],
+      "cons": [
+        "Little fine control",
+        "Experimental Labs product"
+      ],
+      "url": "https://labs.google/whisk",
+      "released": 2024
+    },
+    {
+      "name": "Stitch",
+      "company": "Google",
+      "category": "Design",
+      "does": "Google Labs tool that turns a prompt or sketch into app and web UI designs, with front-end code you can export or send to Figma.",
+      "cost": "Free",
+      "pros": [
+        "Fast UI mock-ups from text",
+        "Exports code and Figma designs"
+      ],
+      "cons": [
+        "Experimental Labs product",
+        "Designs need polishing"
+      ],
+      "url": "https://stitch.withgoogle.com",
+      "released": 2025
+    },
+    {
+      "name": "Project Mariner",
+      "company": "Google",
+      "category": "AI agent",
+      "does": "Google DeepMind browser agent that can carry out tasks on websites for you, such as searching, filling forms and comparing options.",
+      "cost": "Paid plan (Google AI Ultra)",
+      "pros": [
+        "Handles several tasks at once",
+        "Its abilities feed into Gemini agent mode"
+      ],
+      "cons": [
+        "Limited availability",
+        "Needs supervision on important actions"
+      ],
+      "url": "https://deepmind.google/models/project-mariner/",
+      "released": 2024
     }
   ]
 }

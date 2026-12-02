@@ -14198,6 +14198,23 @@
       ],
       "answer": "Updates the weights step by step in the direction that reduces the loss",
       "explanation": "Gradient descent computes the gradient (slope) of the loss with respect to each weight and moves the weights a small step, set by the learning rate, in the opposite direction, so the loss goes down."
+    },
+    {
+      "id": "q-lab-google-1",
+      "topic": "Frontier Labs",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Which of the following lines contains a product that is NOT from Google?",
+      "options": [
+        "Jules, Gemini CLI, Firebase Studio",
+        "Imagen, NotebookLM, TensorFlow",
+        "Project Mariner, Veo, Nano Banana, Google Colab",
+        "Opal, Vertex AI, Gemma, Google AI Studio",
+        "Stitch, Lyria, Flow, Whisk, Gemini",
+        "All the above are Google products"
+      ],
+      "answer": "All the above are Google products",
+      "explanation": "Every product listed is from Google: coding (Jules, Gemini CLI, Firebase Studio, Colab, AI Studio), models (Imagen, Veo, Nano Banana, Lyria, Gemma, Gemini), research (NotebookLM), frameworks and cloud (TensorFlow, Vertex AI), agents (Project Mariner) and Google Labs tools (Opal, Stitch, Flow, Whisk)."
     }
   ]
 }
