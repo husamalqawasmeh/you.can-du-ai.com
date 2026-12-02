@@ -1,5 +1,5 @@
-import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=434';
-import { ADMIN_HASH } from './admin-hash.js?v=434';
+import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=435';
+import { ADMIN_HASH } from './admin-hash.js?v=435';
 
 const ADMIN_EMAIL = 'admin@can-du-ai.com';
 const PUBLIC_TABS = new Set(['home', 'interview', 'improve', 'settings']); // open without signing in
@@ -132,18 +132,9 @@ function render() {
   stale = new Set(Object.keys(DRAW));
   drawTab(document.querySelector('.tab:not([hidden])')?.id);
 }
-// shortcut: these topics are placed by name at the owner's request, so renaming one needs this list updated too
-// These three end the right column, top to bottom: AI Solution Architecture, Global AI Incidents, AI Infrastructure/GPUs. The grid fills row by row, 5 columns.
-function topicGridOrder(topics, cols = 5) {
-  const rest = topics.slice(), pull = t => { const i = rest.indexOf(t); return i < 0 ? null : rest.splice(i, 1)[0]; };
-  const n = topics.length, slots = {};
-  let k = n - 1;
-  for (const t of ['AI Infrastructure/GPUs', 'Global AI Incidents', 'AI Solution Architecture'].map(pull).filter(Boolean)) { /* bottom first */ while (k >= 0 && (k % cols !== cols - 1 || slots[k])) k--; if (k >= 0) slots[k--] = t; else rest.push(t); }
-  return Array.from({ length: n }, (_, i) => slots[i] ?? rest.shift());
-}
 function drawTest() {
   const checked = new Set([...document.querySelectorAll('#cfg-topics input:checked')].map(i => i.value));
-  $('#cfg-topics').innerHTML = topicGridOrder(db.topics).map(t =>
+  $('#cfg-topics').innerHTML = db.topics.map(t =>
     `<label><input type="checkbox" name="topic" value="${esc(t)}" ${checked.has(t) ? 'checked' : ''}> ${esc(t)}</label>`).join('');
   const vChecked = new Set([...document.querySelectorAll('#cfg-vendors input:checked')].map(i => i.value));
   $('#cfg-vendors').innerHTML = `<label><input type="checkbox" name="vendorAll" ${vChecked.size && !vChecked.has('') ? '' : 'checked'} value=""> <strong>All / Any</strong></label>` + Object.keys(VENDORS).sort((a, b) => a.localeCompare(b)).map(v => [v, filterQuestions(db.questions, { vendors: [v] }).length]).filter(([, n]) => n)
@@ -1504,7 +1495,7 @@ fillAccount();
 db = load();
 planHomeSum();
 let seed = {};
-try { seed = await (await fetch('seed.json?v=434')).json(); } catch { /* offline: run with what's saved */ }
+try { seed = await (await fetch('seed.json?v=435')).json(); } catch { /* offline: run with what's saved */ }
 // renamed topics: move saved items, courses and test history to the new name
 const TOPIC_RENAMED = { 'AI Infra./GPUs': 'AI Infrastructure/GPUs', 'AI Hardware': 'AI Infrastructure/GPUs', 'AI Hardware/GPUs': 'AI Infrastructure/GPUs', OpenClaw: 'OpenClaw/BOTs', Harnesses: 'Harness Engineering', 'AI Incidents': 'Global AI Incidents', 'Transformers / Attention': 'Transformers', 'Transformers/Attention': 'Transformers', 'Agents & MCP': 'Agents', 'AI Solutions Architecture': 'AI Solution Architecture', 'AI Sol. Architecture': 'AI Solution Architecture' };
 const rn = t => TOPIC_RENAMED[t] ?? t;
