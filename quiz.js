@@ -28,12 +28,13 @@ export const VENDORS = {
 };
 // wrong answer choices are left out, so 'Which company makes Claude?' is not also tagged with every company in the options
 const qText = q => [q.prompt, q.answer, q.explanation ?? '', ...(q.pairs ?? []).flat()].join(' ');
+export const NO_VENDOR = 'Not specific'; // vendor filter choice for questions that name no company
 export const vendorsOf = q => Object.keys(VENDORS).filter(v => VENDORS[v].test(qText(q)));
 
 export function filterQuestions(questions, { types = [], topics = [], difficulties = [], vendors = [], exclude = null }) {
   return questions.filter(q =>
     !exclude?.has(q.id) &&
-    (!vendors.length || vendors.some(v => VENDORS[v]?.test(qText(q)))) &&
+    (!vendors.length || vendors.some(v => v === NO_VENDOR ? !vendorsOf(q).length : VENDORS[v]?.test(qText(q)))) &&
     (!types.length || types.includes(q.type)) &&
     (!topics.length || topics.includes(q.topic)) &&
     (!difficulties.length || difficulties.includes(q.difficulty)));

@@ -1,5 +1,5 @@
-import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS } from './quiz.js?v=443';
-import { ADMIN_HASH } from './admin-hash.js?v=443';
+import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, normId, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, VENDORS, NO_VENDOR } from './quiz.js?v=444';
+import { ADMIN_HASH } from './admin-hash.js?v=444';
 
 const ADMIN_EMAIL = 'admin@can-du-ai.com';
 const PUBLIC_TABS = new Set(['home', 'interview', 'improve', 'settings']); // open without signing in
@@ -137,7 +137,7 @@ function drawTest() {
   $('#cfg-topics').innerHTML = db.topics.map(t =>
     `<label><input type="checkbox" name="topic" value="${esc(t)}" ${checked.has(t) ? 'checked' : ''}> ${esc(t)}</label>`).join('');
   const vChecked = new Set([...document.querySelectorAll('#cfg-vendors input:checked')].map(i => i.value));
-  $('#cfg-vendors').innerHTML = `<label><input type="checkbox" name="vendorAll" ${vChecked.size && !vChecked.has('') ? '' : 'checked'} value=""> <strong>All / Any</strong></label>` + Object.keys(VENDORS).sort((a, b) => a.localeCompare(b)).map(v => [v, filterQuestions(db.questions, { vendors: [v] }).length]).filter(([, n]) => n)
+  $('#cfg-vendors').innerHTML = `<label><input type="checkbox" name="vendorAll" ${vChecked.size && !vChecked.has('') ? '' : 'checked'} value=""> <strong>All / Any</strong></label>` + [...Object.keys(VENDORS).sort((a, b) => a.localeCompare(b)), NO_VENDOR].map(v => [v, filterQuestions(db.questions, { vendors: [v] }).length]).filter(([, n]) => n)
     .map(([v, n]) => `<label><input type="checkbox" name="vendor" value="${esc(v)}" ${vChecked.has(v) ? 'checked' : ''}> ${esc(v)} <span class="cnt">(${n})</span></label>`).join('');
   alignChecks();
   updateMatchCount();
@@ -1495,7 +1495,7 @@ fillAccount();
 db = load();
 planHomeSum();
 let seed = {};
-try { seed = await (await fetch('seed.json?v=443')).json(); } catch { /* offline: run with what's saved */ }
+try { seed = await (await fetch('seed.json?v=444')).json(); } catch { /* offline: run with what's saved */ }
 // renamed topics: move saved items, courses and test history to the new name
 const TOPIC_RENAMED = { 'AI Infra./GPUs': 'AI Infrastructure/GPUs', 'AI Hardware': 'AI Infrastructure/GPUs', 'AI Hardware/GPUs': 'AI Infrastructure/GPUs', OpenClaw: 'OpenClaw/BOTs', Harnesses: 'Harness Engineering', 'AI Incidents': 'Global AI Incidents', 'Transformers / Attention': 'Transformers', 'Transformers/Attention': 'Transformers', 'Agents & MCP': 'Agents', 'AI Solutions Architecture': 'AI Solution Architecture', 'AI Sol. Architecture': 'AI Solution Architecture' };
 const rn = t => TOPIC_RENAMED[t] ?? t;

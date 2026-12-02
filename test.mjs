@@ -1,7 +1,7 @@
 // Self-check: node test.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, vendorsOf } from './quiz.js';
+import { filterQuestions, pickQuestions, isCorrect, grade, mergeSeed, normalizeQuestion, scoreByTopic, topicStats, validStudentId, validPin, checkRegistration, proficiency, resultItems, topicProficiency, masteredIds, vendorsOf, NO_VENDOR } from './quiz.js';
 
 const qs = [
   { id: 'a', topic: 'LLMs', type: 'mcq', difficulty: 'easy', answer: 'Transformer' },
@@ -59,6 +59,7 @@ assert.deepEqual(vendorsOf(vq[0]), ['Red Hat']);
 assert.deepEqual(vendorsOf(vq[1]), []);
 assert.deepEqual(vendorsOf(vq[2]), ['Google']); // wrong options (Claude) do not tag the question
 assert.deepEqual(filterQuestions(vq, { vendors: ['Google', 'Red Hat'] }).map(q => q.id), ['v1', 'v3']);
+assert.deepEqual(filterQuestions(vq, { vendors: [NO_VENDOR] }).map(q => q.id), ['v2']); // Not specific = names no company
 assert.deepEqual(topicProficiency(resultItems(qsP, ['True', 'False'])).map(t => [t.topic, t.level]), [['U', 'Beginner'], ['T', 'Advanced']]); // one hard answer is not enough for Expert
 
 // student ID sign-in: 4-10 letters/digits only, case-insensitive
