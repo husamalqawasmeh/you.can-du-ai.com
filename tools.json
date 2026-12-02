@@ -73,11 +73,12 @@
       "name": "Grok",
       "company": "xAI",
       "category": "Chat assistant",
-      "does": "AI assistant integrated with X (Twitter), with real-time post search.",
+      "does": "xAI's AI assistant, built into X (Twitter), with real-time post and web search. It has a Think mode that reasons step by step before answering, and faster, cheaper Fast models for quick replies and the API.",
       "cost": "Freemium",
       "pros": [
         "Real-time information from X",
-        "Fast model updates"
+        "Think mode for harder questions",
+        "Fast models for quick, low-cost answers"
       ],
       "cons": [
         "Closely tied to the X platform",
@@ -578,6 +579,23 @@
       ],
       "url": "https://klingai.com",
       "released": 2024
+    },
+    {
+      "name": "Seedance",
+      "company": "ByteDance",
+      "category": "Video",
+      "does": "ByteDance's video-generation model for text-to-video and image-to-video. Seedance 2.0 (2026) adds multi-shot scenes, consistent characters and native audio. Available in ByteDance's Dreamina and CapCut apps and through the BytePlus API.",
+      "cost": "Freemium; pay-per-use API",
+      "pros": [
+        "Smooth, realistic motion",
+        "Multi-shot scenes in one clip"
+      ],
+      "cons": [
+        "Copyright concerns raised by film studios",
+        "Data residency considerations"
+      ],
+      "url": "https://seed.bytedance.com/en/seedance",
+      "released": 2025
     },
     {
       "name": "HitPaw FotorPea",
