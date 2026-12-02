@@ -2,7 +2,7 @@
 
 // AI vendors, matched by company and product names in a question's text (questions have no vendor field).
 export const VENDORS = {
-  Google: /\bgoogle|gemini|gemma|\btpus?\b|deepmind|vertex ai|tensorflow|\bjax\b|notebooklm|\bveo\b|imagen/i,
+  Google: /\bgoogle|gemini|gemma|\btpus?\b|deepmind|vertex ai|tensorflow|\bjax\b|notebooklm|\bveo\b|imagen|\bjules\b|firebase studio|\bcolab\b|lyria|project mariner|antigravity|nano banana|ai studio/i,
   OpenAI: /openai|chatgpt|\bgpt|\bsora\b|codex|whisper|dall·?-?e|\bo[134](-mini)?\b/i,
   Anthropic: /anthropic|claude/i,
   NVIDIA: /nvidia|\bcuda\b|\bh100|\bh200|blackwell|\bdgx\b|nvlink|tensorrt|\bnemo\b|\bnim\b|nemotron|tensor core/i,
@@ -26,7 +26,8 @@ export const VENDORS = {
   LangChain: /langchain|langgraph|langsmith|\blcel\b/i,
   'Liquid AI': /liquid ai|liquid foundation|liquid neural|liquid time-constant|\blfm/i,
 };
-const qText = q => [q.prompt, q.answer, ...(q.options ?? []), q.explanation ?? ''].join(' ');
+// wrong answer choices are left out, so 'Which company makes Claude?' is not also tagged with every company in the options
+const qText = q => [q.prompt, q.answer, q.explanation ?? '', ...(q.pairs ?? []).flat()].join(' ');
 export const vendorsOf = q => Object.keys(VENDORS).filter(v => VENDORS[v].test(qText(q)));
 
 export function filterQuestions(questions, { types = [], topics = [], difficulties = [], vendors = [], exclude = null }) {
@@ -162,7 +163,7 @@ export function mergeSeed(db, seed) {
     // notes and sources can't be edited by users, so corrected seed text replaces the saved copy
     if (key === 'notes' || key === 'sources') { const byId = new Map((seed[key] ?? []).map(x => [x.id, x])); db[key] = db[key].map(x => byId.get(x.id) ?? x); }
     // built-in multiple-choice options can't be edited either, so improved wrong answers reach saved copies (topic/difficulty edits are kept)
-    if (key === 'questions') { const byId = new Map((seed.questions ?? []).map(x => [x.id, x])); for (const q of db.questions) { const sq = byId.get(q.id); if (sq?.options && q.type === 'mcq' && sq.answer === q.answer) q.options = sq.options; } }
+    if (key === 'questions') { const byId = new Map((seed.questions ?? []).map(x => [x.id, x])); for (const q of db.questions) { const sq = byId.get(q.id); if (sq?.options && q.type === 'mcq' && sq.answer === q.answer) q.options = sq.options; if (sq?.topicFrom && q.topic === sq.topicFrom) q.topic = sq.topic; /* re-filed seed question; a topic the student chose stays */ } }
   }
   db.results ??= [];
   db.courses ??= [];

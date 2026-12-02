@@ -57,8 +57,8 @@ assert.equal(filterQuestions(qs, {}).length, 3); // no exclude = everything
 const vq = [{ id: 'v1', prompt: 'What is Red Hat OpenShift?', answer: 'x' }, { id: 'v2', prompt: 'Artificial intelligence output', answer: 'y' }, { id: 'v3', prompt: 'x', options: ['Gemini', 'Claude'], answer: 'Gemini' }];
 assert.deepEqual(vendorsOf(vq[0]), ['Red Hat']);
 assert.deepEqual(vendorsOf(vq[1]), []);
-assert.deepEqual(vendorsOf(vq[2]), ['Google', 'Anthropic']);
-assert.deepEqual(filterQuestions(vq, { vendors: ['Anthropic', 'Red Hat'] }).map(q => q.id), ['v1', 'v3']);
+assert.deepEqual(vendorsOf(vq[2]), ['Google']); // wrong options (Claude) do not tag the question
+assert.deepEqual(filterQuestions(vq, { vendors: ['Google', 'Red Hat'] }).map(q => q.id), ['v1', 'v3']);
 assert.deepEqual(topicProficiency(resultItems(qsP, ['True', 'False'])).map(t => [t.topic, t.level]), [['U', 'Beginner'], ['T', 'Advanced']]); // one hard answer is not enough for Expert
 
 // student ID sign-in: 4-10 letters/digits only, case-insensitive
@@ -98,6 +98,8 @@ assert.ok(!isCorrect(mq, 'not json'));
 assert.equal(normalizeQuestion({ type: 'match', difficulty: 'easy', prompt: 'p', pairs: [['GPU', 'NVIDIA']] }), null); // needs 2+ pairs
 assert.deepEqual(mergeSeed({}, {}).courses, []);
 assert.equal(mergeSeed({ notes: [{ id: 'n1', body: 'old' }, { id: 'mine', body: 'x' }] }, { notes: [{ id: 'n1', body: 'fixed' }] }).notes.map(n => n.body).join(), 'fixed,x'); // seed note corrections reach saved copies
+
+assert.deepEqual(mergeSeed({ questions: [{ id: 'm1', topic: 'Old' }, { id: 'm2', topic: 'Mine' }] }, { questions: [{ id: 'm1', topic: 'New', topicFrom: 'Old' }, { id: 'm2', topic: 'New', topicFrom: 'Old' }] }).questions.map(q => q.topic), ['New', 'Mine']); // re-filed seed questions move, student choices stay
 
 // validate seed file
 const seed = JSON.parse(readFileSync(new URL('./seed.json', import.meta.url)));

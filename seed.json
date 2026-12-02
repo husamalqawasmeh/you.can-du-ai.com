@@ -3250,12 +3250,13 @@
     },
     {
       "id": "q-ga-3",
-      "topic": "Generative AI",
+      "topic": "Context Engineering",
       "type": "short",
       "difficulty": "medium",
       "prompt": "What does RAG stand for?",
       "answer": "retrieval-augmented generation|retrieval augmented generation",
-      "explanation": "RAG retrieves relevant documents and adds them to the prompt to ground the answer."
+      "explanation": "RAG retrieves relevant documents and adds them to the prompt to ground the answer.",
+      "topicFrom": "Generative AI"
     },
     {
       "id": "q-ga-4",
@@ -3298,7 +3299,7 @@
     },
     {
       "id": "q-llm-1",
-      "topic": "LLMs",
+      "topic": "Transformers",
       "type": "mcq",
       "difficulty": "easy",
       "prompt": "Which architecture underlies most modern LLMs?",
@@ -3309,7 +3310,8 @@
         "Random forest"
       ],
       "answer": "Transformer",
-      "explanation": "Introduced in 'Attention Is All You Need' (2017)."
+      "explanation": "Introduced in 'Attention Is All You Need' (2017).",
+      "topicFrom": "LLMs"
     },
     {
       "id": "q-llm-2",
@@ -3322,7 +3324,7 @@
     },
     {
       "id": "q-llm-3",
-      "topic": "LLMs",
+      "topic": "Transformers",
       "type": "mcq",
       "difficulty": "medium",
       "prompt": "Standard self-attention cost grows with sequence length n as:",
@@ -3333,7 +3335,8 @@
         "O(1)"
       ],
       "answer": "O(n^2)",
-      "explanation": "Every token attends to every other token."
+      "explanation": "Every token attends to every other token.",
+      "topicFrom": "LLMs"
     },
     {
       "id": "q-llm-4",
@@ -3346,7 +3349,7 @@
     },
     {
       "id": "q-llm-5",
-      "topic": "LLMs",
+      "topic": "Model Fine-tuning",
       "type": "mcq",
       "difficulty": "medium",
       "prompt": "What does RLHF stand for?",
@@ -3357,11 +3360,12 @@
         "Reward Learning from Heuristic Functions"
       ],
       "answer": "Reinforcement Learning from Human Feedback",
-      "explanation": "RLHF aligns a model using a reward model trained on human preferences."
+      "explanation": "RLHF aligns a model using a reward model trained on human preferences.",
+      "topicFrom": "LLMs"
     },
     {
       "id": "q-llm-6",
-      "topic": "LLMs",
+      "topic": "Model Fine-tuning",
       "type": "mcq",
       "difficulty": "hard",
       "prompt": "How does LoRA fine-tune a model?",
@@ -3372,11 +3376,12 @@
         "Distills into a smaller model"
       ],
       "answer": "Adds trainable low-rank matrices while freezing the base weights",
-      "explanation": "Only the small low-rank adapters are trained, which cuts memory and storage."
+      "explanation": "Only the small low-rank adapters are trained, which cuts memory and storage.",
+      "topicFrom": "LLMs"
     },
     {
       "id": "q-llm-7",
-      "topic": "LLMs",
+      "topic": "Transformers",
       "type": "mcq",
       "difficulty": "hard",
       "prompt": "What is the purpose of positional encodings such as RoPE?",
@@ -3387,7 +3392,8 @@
         "To quantize the weights"
       ],
       "answer": "To give the model information about token order",
-      "explanation": "Attention alone does not see order, so position information must be injected."
+      "explanation": "Attention alone does not see order, so position information must be injected.",
+      "topicFrom": "LLMs"
     },
     {
       "id": "q-eng-1",
@@ -3588,13 +3594,14 @@
     },
     {
       "id": "q-hw-10",
-      "topic": "AI Infrastructure/GPUs",
+      "topic": "Benchmarking",
       "type": "tf",
       "difficulty": "easy",
       "prompt": "MLPerf is a suite of industry benchmarks for AI training and inference performance, run by MLCommons.",
       "answer": "True",
       "explanation": "MLPerf results are the standard way to compare AI hardware systems.",
-      "sourceId": "src-18"
+      "sourceId": "src-18",
+      "topicFrom": "AI Infrastructure/GPUs"
     },
     {
       "id": "q-hw-11",
@@ -3702,7 +3709,7 @@
     },
     {
       "id": "q-llm-10",
-      "topic": "LLMs",
+      "topic": "Transformers",
       "type": "mcq",
       "difficulty": "medium",
       "prompt": "Why do transformers use multi-head attention instead of a single attention head?",
@@ -3714,7 +3721,8 @@
       ],
       "answer": "To attend to information from different representation subspaces at once",
       "explanation": "Each head can learn different relationships, such as syntax or coreference.",
-      "sourceId": "src-10"
+      "sourceId": "src-10",
+      "topicFrom": "LLMs"
     },
     {
       "id": "q-llm-11",
@@ -3838,13 +3846,14 @@
     },
     {
       "id": "q-eng-10",
-      "topic": "AI Engineering",
+      "topic": "AI Security",
       "type": "tf",
       "difficulty": "medium",
       "prompt": "Indirect prompt injection happens when malicious instructions arrive through content the model reads, such as retrieved documents or emails.",
       "answer": "True",
       "explanation": "Treat retrieved content as untrusted data and defend at the model, prompt and system level.",
-      "sourceId": "src-27"
+      "sourceId": "src-27",
+      "topicFrom": "AI Engineering"
     },
     {
       "id": "q-eng-11",
@@ -4100,7 +4109,7 @@
     },
     {
       "id": "q-har-3",
-      "topic": "Harness Engineering",
+      "topic": "MCPs",
       "type": "mcq",
       "difficulty": "easy",
       "prompt": "What is the Model Context Protocol (MCP)?",
@@ -4112,7 +4121,8 @@
       ],
       "answer": "An open protocol for connecting AI applications to tools and data sources",
       "explanation": "MCP standardizes how hosts discover and call tools, resources and prompts from servers.",
-      "sourceId": "src-83"
+      "sourceId": "src-83",
+      "topicFrom": "Harness Engineering"
     },
     {
       "id": "q-har-4",
@@ -4132,7 +4142,7 @@
     },
     {
       "id": "q-har-5",
-      "topic": "Harness Engineering",
+      "topic": "Benchmarking",
       "type": "mcq",
       "difficulty": "medium",
       "prompt": "What does SWE-bench measure?",
@@ -4144,7 +4154,8 @@
       ],
       "answer": "Whether a system can resolve real GitHub issues so that the tests pass",
       "explanation": "Tasks come from real open-source repositories, checked by their unit tests.",
-      "sourceId": "src-85"
+      "sourceId": "src-85",
+      "topicFrom": "Harness Engineering"
     },
     {
       "id": "q-har-6",
@@ -5044,17 +5055,18 @@
     },
     {
       "id": "q2-32",
-      "topic": "LLMs",
+      "topic": "Model Fine-tuning",
       "type": "short",
       "difficulty": "medium",
       "prompt": "Which alignment method learns directly from preference pairs without a separate reward model?",
       "answer": "dpo|direct preference optimization",
       "explanation": "DPO simplifies RLHF.",
-      "sourceId": ""
+      "sourceId": "",
+      "topicFrom": "LLMs"
     },
     {
       "id": "q2-33",
-      "topic": "LLMs",
+      "topic": "Transformers",
       "type": "mcq",
       "difficulty": "hard",
       "prompt": "What does grouped-query attention (GQA) mainly reduce during inference?",
@@ -5066,7 +5078,8 @@
       ],
       "answer": "KV cache size and memory bandwidth",
       "explanation": "Query heads share key/value heads.",
-      "sourceId": "src-21"
+      "sourceId": "src-21",
+      "topicFrom": "LLMs"
     },
     {
       "id": "q2-34",
@@ -5086,13 +5099,14 @@
     },
     {
       "id": "q2-35",
-      "topic": "LLMs",
+      "topic": "Context Engineering",
       "type": "tf",
       "difficulty": "medium",
       "prompt": "Larger context windows completely remove the need for RAG.",
       "answer": "False",
       "explanation": "Long contexts cost more and models can miss facts in the middle; retrieval still helps.",
-      "sourceId": "src-79"
+      "sourceId": "src-79",
+      "topicFrom": "LLMs"
     },
     {
       "id": "q2-36",
@@ -5206,7 +5220,7 @@
     },
     {
       "id": "q2-44",
-      "topic": "AI Engineering",
+      "topic": "AI Security",
       "type": "mcq",
       "difficulty": "hard",
       "prompt": "Which is the best defense against indirect prompt injection in a RAG or agent app?",
@@ -5218,7 +5232,8 @@
       ],
       "answer": "Treat retrieved content as untrusted data, limit tool permissions and require approval for risky actions",
       "explanation": "Layered defenses matter; no single prompt is enough.",
-      "sourceId": "src-27"
+      "sourceId": "src-27",
+      "topicFrom": "AI Engineering"
     },
     {
       "id": "q2-45",
@@ -5544,7 +5559,7 @@
     },
     {
       "id": "q2-67",
-      "topic": "Harness Engineering",
+      "topic": "Benchmarking",
       "type": "mcq",
       "difficulty": "medium",
       "prompt": "What does Terminal-Bench evaluate?",
@@ -5556,7 +5571,8 @@
       ],
       "answer": "AI agents completing real tasks in a terminal",
       "explanation": "It tests end-to-end agent ability in a shell.",
-      "sourceId": "src-86"
+      "sourceId": "src-86",
+      "topicFrom": "Harness Engineering"
     },
     {
       "id": "q2-68",
@@ -6076,13 +6092,14 @@
     },
     {
       "id": "q2-104",
-      "topic": "Evals",
+      "topic": "AI Security",
       "type": "short",
       "difficulty": "medium",
       "prompt": "What is adversarial testing to find unsafe or harmful model behavior called?",
       "answer": "red teaming|red-teaming|redteaming",
       "explanation": "Tools like promptfoo support automated red-teaming.",
-      "sourceId": "src-106"
+      "sourceId": "src-106",
+      "topicFrom": "Evals"
     },
     {
       "id": "q2-105",
@@ -6460,7 +6477,7 @@
     },
     {
       "id": "q3-14",
-      "topic": "AI Development",
+      "topic": "Model Fine-tuning",
       "type": "mcq",
       "difficulty": "medium",
       "prompt": "Which Hugging Face library makes parameter-efficient fine-tuning such as LoRA easy?",
@@ -6472,7 +6489,8 @@
       ],
       "answer": "PEFT",
       "explanation": "Hugging Face PEFT implements LoRA, prefix tuning and more.",
-      "sourceId": ""
+      "sourceId": "",
+      "topicFrom": "AI Development"
     },
     {
       "id": "q3-15",
@@ -6528,7 +6546,7 @@
     },
     {
       "id": "q3-19",
-      "topic": "AI Engineering",
+      "topic": "AI Governance",
       "type": "mcq",
       "difficulty": "medium",
       "prompt": "Which part of IBM watsonx focuses on AI risk, compliance and model monitoring?",
@@ -6540,7 +6558,8 @@
       ],
       "answer": "watsonx.governance",
       "explanation": "It tracks models, bias, drift and regulations.",
-      "sourceId": ""
+      "sourceId": "",
+      "topicFrom": "AI Engineering"
     },
     {
       "id": "q3-20",
@@ -6956,7 +6975,7 @@
     },
     {
       "id": "q3-48",
-      "topic": "Harness Engineering",
+      "topic": "CLI",
       "type": "mcq",
       "difficulty": "easy",
       "prompt": "Claude Code is an agentic coding tool from which company?",
@@ -6968,7 +6987,8 @@
       ],
       "answer": "Anthropic",
       "explanation": "It works in the terminal, IDE, desktop and web.",
-      "sourceId": ""
+      "sourceId": "",
+      "topicFrom": "Harness Engineering"
     },
     {
       "id": "q3-49",
@@ -7056,13 +7076,14 @@
     },
     {
       "id": "q3-55",
-      "topic": "LLMs",
+      "topic": "Transformers",
       "type": "fill",
       "difficulty": "medium",
       "prompt": "The 2017 paper that introduced the Transformer is called \"Attention Is All You ___\".",
       "answer": "Need",
       "explanation": "Vaswani et al., Google, 2017.",
-      "sourceId": ""
+      "sourceId": "",
+      "topicFrom": "LLMs"
     },
     {
       "id": "q3-56",
@@ -7126,13 +7147,14 @@
     },
     {
       "id": "q3-62",
-      "topic": "AI Development",
+      "topic": "Model Fine-tuning",
       "type": "fill",
       "difficulty": "medium",
       "prompt": "LoRA stands for Low-Rank ___.",
       "answer": "Adaptation",
       "explanation": "LoRA trains small low-rank matrices instead of all the weights.",
-      "sourceId": ""
+      "sourceId": "",
+      "topicFrom": "AI Development"
     },
     {
       "id": "q3-63",
@@ -8242,7 +8264,7 @@
     },
     {
       "id": "q3-129",
-      "topic": "AI Engineering",
+      "topic": "AI Security",
       "type": "mcq",
       "difficulty": "medium",
       "prompt": "Which list is the OWASP Top 10 for LLM Applications most concerned with?",
@@ -8254,17 +8276,19 @@
       ],
       "answer": "Security risks such as prompt injection and insecure output handling",
       "explanation": "It lists the main security risks of LLM apps.",
-      "sourceId": ""
+      "sourceId": "",
+      "topicFrom": "AI Engineering"
     },
     {
       "id": "q3-130",
-      "topic": "AI Engineering",
+      "topic": "AI Governance",
       "type": "tf",
       "difficulty": "medium",
       "prompt": "The EU AI Act sets duties based on the risk level of an AI system.",
       "answer": "True",
       "explanation": "Unacceptable-risk uses are banned; high-risk systems have strict duties; limited-risk ones need transparency.",
-      "sourceId": ""
+      "sourceId": "",
+      "topicFrom": "AI Engineering"
     },
     {
       "id": "q3-131",
@@ -8554,13 +8578,14 @@
     },
     {
       "id": "q3-147",
-      "topic": "AI Sizing",
+      "topic": "Model Fine-tuning",
       "type": "fill",
       "difficulty": "medium",
       "prompt": "Fine-tuning LoRA adapters on top of a 4-bit quantized base model is called ___.",
       "answer": "QLoRA",
       "explanation": "QLoRA (2023) made fine-tuning large models possible on a single GPU.",
-      "sourceId": ""
+      "sourceId": "",
+      "topicFrom": "AI Sizing"
     },
     {
       "id": "q3-148",
@@ -9196,7 +9221,7 @@
     },
     {
       "id": "q3-186",
-      "topic": "LLMs",
+      "topic": "Model Fine-tuning",
       "type": "mcq",
       "difficulty": "medium",
       "prompt": "What does LoRA do with the original weights during fine-tuning?",
@@ -9208,7 +9233,8 @@
       ],
       "answer": "Keeps them frozen and trains small extra low-rank matrices",
       "explanation": "That makes fine-tuning cheap; the adapter file is tiny.",
-      "sourceId": ""
+      "sourceId": "",
+      "topicFrom": "LLMs"
     },
     {
       "id": "q3-187",
@@ -9786,7 +9812,7 @@
     },
     {
       "id": "q3-223",
-      "topic": "Evals",
+      "topic": "Benchmarking",
       "type": "mcq",
       "difficulty": "medium",
       "prompt": "Which benchmark asks agents to fix real GitHub issues so the repository tests pass?",
@@ -9798,7 +9824,8 @@
       ],
       "answer": "SWE-bench Verified",
       "explanation": "Terminal-Bench, tau-bench and OSWorld test other kinds of agent work.",
-      "sourceId": ""
+      "sourceId": "",
+      "topicFrom": "Evals"
     },
     {
       "id": "q3-224",
@@ -10112,7 +10139,7 @@
     },
     {
       "id": "q3-245",
-      "topic": "AI Strategy",
+      "topic": "AI Risk Management",
       "type": "mcq",
       "difficulty": "hard",
       "prompt": "What are the four functions of the NIST AI Risk Management Framework?",
@@ -10124,11 +10151,12 @@
       ],
       "answer": "Govern, Map, Measure, Manage",
       "explanation": "Govern is cross-cutting; Map sets context, Measure tests, Manage responds.",
-      "sourceId": ""
+      "sourceId": "",
+      "topicFrom": "AI Strategy"
     },
     {
       "id": "q3-246",
-      "topic": "AI Strategy",
+      "topic": "AI Governance",
       "type": "mcq",
       "difficulty": "medium",
       "prompt": "Which standard is a certifiable international management system for AI?",
@@ -10140,11 +10168,12 @@
       ],
       "answer": "ISO/IEC 42001",
       "explanation": "The NIST AI RMF is a voluntary framework, not a certifiable standard.",
-      "sourceId": ""
+      "sourceId": "",
+      "topicFrom": "AI Strategy"
     },
     {
       "id": "q3-247",
-      "topic": "AI Strategy",
+      "topic": "AI Governance",
       "type": "mcq",
       "difficulty": "medium",
       "prompt": "How does the EU AI Act mainly regulate AI systems?",
@@ -10156,7 +10185,8 @@
       ],
       "answer": "By risk level, from prohibited to high-risk to limited and minimal risk",
       "explanation": "Plus separate rules for general-purpose AI models.",
-      "sourceId": ""
+      "sourceId": "",
+      "topicFrom": "AI Strategy"
     },
     {
       "id": "q3-248",
@@ -10930,13 +10960,14 @@
     },
     {
       "id": "q3-300",
-      "topic": "Generative AI",
+      "topic": "AI Governance",
       "type": "tf",
       "difficulty": "easy",
       "prompt": "The EU AI Act requires deepfakes to be labelled as AI-generated.",
       "answer": "True",
       "explanation": "Article 50 transparency rules; content credentials such as C2PA help.",
-      "sourceId": "src-158"
+      "sourceId": "src-158",
+      "topicFrom": "Generative AI"
     },
     {
       "id": "q3-301",
@@ -11350,7 +11381,7 @@
     },
     {
       "id": "q3-330",
-      "topic": "AI Risk Management",
+      "topic": "Global AI Incidents",
       "type": "mcq",
       "difficulty": "easy",
       "prompt": "What is the AI Incident Database used for?",
@@ -11362,7 +11393,8 @@
         "Benchmarking model accuracy",
         "Reporting software bugs to vendors"
       ],
-      "sourceId": "src-164"
+      "sourceId": "src-164",
+      "topicFrom": "AI Risk Management"
     },
     {
       "id": "q3-331",
@@ -13506,7 +13538,7 @@
     },
     {
       "id": "q3-474",
-      "topic": "AI Development",
+      "topic": "Transformers",
       "type": "mcq",
       "difficulty": "hard",
       "prompt": "Why do transformers use layer normalization rather than batch normalization?",
@@ -13518,7 +13550,8 @@
         "BatchNorm cannot run on GPUs",
         "LayerNorm removes the need for residual connections"
       ],
-      "sourceId": "src-34"
+      "sourceId": "src-34",
+      "topicFrom": "AI Development"
     },
     {
       "id": "q3-475",
