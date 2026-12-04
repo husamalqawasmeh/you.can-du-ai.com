@@ -14379,6 +14379,21 @@
       ],
       "answer": "The CPU runs the operating system and programs and controls the computer; the GPU only speeds up parallel work like graphics and AI math",
       "explanation": "The CPU is the general-purpose brain: it boots the computer, runs the operating system and apps, handles files, networking and logic, and sends work to the GPU. The GPU is not better, just different: thousands of small cores that are very fast at the same math repeated many times (graphics, AI), but it cannot run the computer on its own."
+    },
+    {
+      "id": "q-sec-abliterate-1",
+      "topic": "AI Security",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What does it mean to \"abliterate\" an open-weight language model?",
+      "options": [
+        "Remove its built-in refusal behavior by editing its weights, so it stops saying no to harmful requests",
+        "Delete the model files so nobody can use it again",
+        "Compress the model to 4-bit so it runs on a laptop",
+        "Retrain the model from scratch on new data"
+      ],
+      "answer": "Remove its built-in refusal behavior by editing its weights, so it stops saying no to harmful requests",
+      "explanation": "Abliteration (from \"ablate\" + \"obliterate\") finds the direction inside the model that makes it refuse, and removes it from the weights, with no retraining. It is why \"uncensored\" copies of open models appear on Hugging Face soon after release. It works only on open weights, which is one reason safety training alone cannot protect an open model from misuse."
     }
   ]
 }
