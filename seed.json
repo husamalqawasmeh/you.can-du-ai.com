@@ -14394,6 +14394,51 @@
       ],
       "answer": "Remove its built-in refusal behavior by editing its weights, so it stops saying no to harmful requests",
       "explanation": "Abliteration (from \"ablate\" + \"obliterate\") finds the direction inside the model that makes it refuse, and removes it from the weights, with no retraining. It is why \"uncensored\" copies of open models appear on Hugging Face soon after release. It works only on open weights, which is one reason safety training alone cannot protect an open model from misuse."
+    },
+    {
+      "id": "q-cli-npx-1",
+      "topic": "CLI",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What is the difference between npm and npx?",
+      "options": [
+        "npm installs and manages packages; npx runs a package command without installing it permanently",
+        "npm is for Windows and npx is for Mac and Linux",
+        "npx is the old name of npm, so they do exactly the same thing",
+        "npm runs JavaScript files and npx compiles them"
+      ],
+      "answer": "npm installs and manages packages; npx runs a package command without installing it permanently",
+      "explanation": "npm (Node Package Manager) installs packages into a project or globally, for example npm install express. npx, which comes with npm, downloads a package temporarily if needed and runs its command once, for example npx create-react-app my-app or npx serve. Both come with Node.js."
+    },
+    {
+      "id": "q-cli-irm-1",
+      "topic": "CLI",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "On Windows PowerShell, what does a command like  irm https://example.com/install.ps1 | iex  do?",
+      "options": [
+        "Downloads a script from the web and immediately runs it on your computer",
+        "Checks a website for viruses before you visit it",
+        "Installs the Internet Explorer browser",
+        "Saves a web page as a PDF file"
+      ],
+      "answer": "Downloads a script from the web and immediately runs it on your computer",
+      "explanation": "irm is short for Invoke-RestMethod, which downloads the script text. The pipe | passes that text to iex, short for Invoke-Expression, which runs it as code. It is the Windows version of curl ... | bash on Mac and Linux, and many tools use it as a one-line installer."
+    },
+    {
+      "id": "q-cli-pipe-risk-1",
+      "topic": "CLI",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Why is piping a script from the internet straight into your shell (curl ... | bash or irm ... | iex) risky?",
+      "options": [
+        "The code runs right away with your user permissions before you can read it, so a fake or hacked site could run anything on your computer",
+        "It always deletes your existing files before installing",
+        "It only works on very old computers",
+        "It is slower than downloading the file in a browser"
+      ],
+      "answer": "The code runs right away with your user permissions before you can read it, so a fake or hacked site could run anything on your computer",
+      "explanation": "You are trusting the website completely: if the URL is mistyped, the site is hacked, or the download is changed on the way, malicious code runs with your permissions. Safer habits: use only the official URL over HTTPS, download the script first and read it, check a published checksum or signature, avoid running it as administrator or root, and prefer a package manager such as winget, Homebrew or apt when one exists."
     }
   ]
 }
