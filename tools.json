@@ -2499,6 +2499,23 @@
       "released": 2024
     },
     {
+      "name": "Amazon Ergo",
+      "company": "Amazon (AWS)",
+      "category": "Open model",
+      "does": "Amazon's open-weights large language model (December 2026) for coding and agent work. It is a mixture-of-experts (MoE) model with 1.1 trillion parameters, of which only about 55 billion are active for each token, and a 1-million-token context window. Download it from Hugging Face or use it through Amazon Bedrock.",
+      "cost": "Free (open weights); Bedrock about $1 / $3 per million input / output tokens",
+      "pros": [
+        "Open weights you can run and fine-tune yourself",
+        "Fast and low-cost on Amazon Bedrock"
+      ],
+      "cons": [
+        "Very large: about 626 GB even in 4-bit, so it needs a multi-GPU server",
+        "Benchmark claims so far come mostly from Amazon"
+      ],
+      "url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "released": 2026
+    },
+    {
       "name": "Phi",
       "company": "Microsoft",
       "category": "Open model",
